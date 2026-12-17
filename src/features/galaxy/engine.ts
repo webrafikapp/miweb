@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { FRAGMENT, VERTEX } from './shaders'
 import type { Quality } from './quality'
 import type { ShapeName } from './shapes'
+import { easeToward, wrapAngle } from './motion'
 
 const SEQUENCE: ShapeName[] = ['galaxy', 'browser', 'phone', 'dashboard', 'logo']
 const HOLD = 4.6 // seconds per shape
@@ -98,6 +99,8 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     geo.attributes.aA.needsUpdate = true
     geo.attributes.aB.needsUpdate = true
     u.uProg.value = 0
+    // Unwind accumulated spin so the next shape never whirls several turns.
+    group.rotation.y = wrapAngle(group.rotation.y)
     current = name
     opts.onShape?.(name)
   }
@@ -120,7 +123,10 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   target.addEventListener('pointermove', onMove, { passive: true })
   target.addEventListener('pointerdown', onMove, { passive: true })
   target.addEventListener('pointerleave', onLeave)
-  target.addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && onLeave())
+  const onUp = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') onLeave()
+  }
+  target.addEventListener('pointerup', onUp)
   target.addEventListener('pointercancel', onLeave)
 
   // --- sizing ---
@@ -170,7 +176,7 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
       index = (index + 1) % SEQUENCE.length
       setShape(SEQUENCE[index])
     }
-    u.uMS.value += ((inside ? 1 : 0) - u.uMS.value) * 0.06
+    u.uMS.value = easeToward(u.uMS.value, inside ? 1 : 0, 3.7, elapsed)
     if (inside) {
       ray.setFromCamera(mouse, camera)
       if (ray.ray.intersectPlane(plane, hit)) {
@@ -178,13 +184,13 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
         u.uMouse.value.copy(hit)
       }
     }
-    px += ((inside ? mouse.x : 0) - px) * 0.04
-    py += ((inside ? mouse.y : 0) - py) * 0.04
+    px = easeToward(px, inside ? mouse.x : 0, 2.45, elapsed)
+    py = easeToward(py, inside ? mouse.y : 0, 2.45, elapsed)
     const gal = current === 'galaxy'
-    group.rotation.x += ((gal ? 0.95 : 0) - py * 0.3 - group.rotation.x) * 0.04
+    group.rotation.x = easeToward(group.rotation.x, (gal ? 0.95 : 0) - py * 0.3, 2.45, elapsed)
     group.rotation.y = gal
-      ? t * 0.18
-      : group.rotation.y + (Math.sin(t * 0.5) * 0.2 + px * 0.4 - group.rotation.y) * 0.05
+      ? group.rotation.y + elapsed * 0.18
+      : easeToward(group.rotation.y, Math.sin(t * 0.5) * 0.2 + px * 0.4, 3.1, elapsed)
     draw()
   }
 
@@ -204,11 +210,13 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
       target.removeEventListener('pointerdown', onMove)
       target.removeEventListener('pointerleave', onLeave)
       target.removeEventListener('pointercancel', onLeave)
+      target.removeEventListener('pointerup', onUp)
       geo.dispose()
       material.dispose()
       bloom?.dispose()
       composer?.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
     },
   }
 }

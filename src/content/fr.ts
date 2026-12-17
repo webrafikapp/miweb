@@ -139,7 +139,7 @@ export const fr = {
     },
     examples: {
       title: 'Exemples de réalisations possibles',
-      text: 'Survolez une fenêtre pour faire défiler le site.',
+      text: 'Survolez ou touchez une fenêtre pour faire défiler le site.',
       disclaimer: 'Projets fictifs, créés pour illustrer ce que je peux réaliser.',
     },
     calculator: {
@@ -150,7 +150,7 @@ export const fr = {
       note: 'Estimation pour la création. Le prix final peut varier.',
       yearly: 'Frais annuels non inclus : hébergement à partir de 400 MAD/an, nom de domaine à partir de 150 MAD/an.',
       autonomy: 'Autonomie totale : vous recevez tous les accès pour renouveler vous-même hébergement et domaine.',
-      tranquility: 'Option « Tranquillité » : je gère les renouvellements et la maintenance technique, pour un frais unique de 500 MAD au début du projet.',
+      tranquility: 'Option « Tranquillité » : je gère les renouvellements et la maintenance technique, pour un forfait unique de 500 MAD au début du projet.',
       cta: 'Discuter de ce devis',
     },
     included: {
@@ -161,9 +161,9 @@ export const fr = {
         'Formation pour modifier vos textes et images',
         '30 jours de support gratuit après la mise en ligne',
         'Petits ajustements pendant le projet',
-        'Intégration WhatsApp, Google Maps, paiement en ligne ou réservation selon vos besoins',
+        'Bouton WhatsApp et plan Google Maps',
       ],
-      other: 'Une autre intégration (CRM, logiciel de caisse…) ? Sur devis.',
+      other: 'Paiement en ligne (e-commerce) et réservation sont des options du calculateur. Une autre intégration (CRM, logiciel de caisse…) ? Sur devis.',
     },
     payment: {
       title: 'Paiement en trois fois',
@@ -220,7 +220,7 @@ export const fr = {
         },
         {
           q: 'Pouvez-vous connecter mon site à d’autres services ?',
-          a: 'WhatsApp, Google Maps, paiement en ligne et réservation sont prévus. Pour un autre service (CRM, logiciel de caisse, emailing…), je regarde ce qui est possible et je vous fais un devis.',
+          a: 'WhatsApp et Google Maps sont inclus ; le paiement en ligne et la réservation sont des options du calculateur. Pour un autre service (CRM, logiciel de caisse, emailing…), je regarde ce qui est possible et je vous fais un devis.',
         },
         {
           q: 'Puis-je avoir des animations comme sur ce site ?',

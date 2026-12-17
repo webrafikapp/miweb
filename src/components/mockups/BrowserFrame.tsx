@@ -1,10 +1,21 @@
 import type { ReactNode } from 'react'
 
 /** Browser window chrome. On hover / focus the page inside scrolls down slowly. */
-export function BrowserFrame({ url, children, className = '' }: { url: string; children: ReactNode; className?: string }) {
+export function BrowserFrame({
+  url,
+  label,
+  children,
+  className = '',
+}: {
+  url: string
+  label: string
+  children: ReactNode
+  className?: string
+}) {
   return (
     <figure
       tabIndex={0}
+      aria-label={label}
       className={`group relative overflow-hidden rounded-2xl border border-line bg-[#e9ecf2] shadow-[0_30px_80px_-30px_rgba(0,0,0,.8)] outline-none focus-visible:ring-2 focus-visible:ring-cyan ${className}`}
     >
       <div className="flex h-9 items-center gap-1.5 bg-[#e3e6ed] px-3">
@@ -16,7 +27,7 @@ export function BrowserFrame({ url, children, className = '' }: { url: string; c
         </span>
       </div>
       <div className="relative h-[340px] overflow-hidden bg-white sm:h-[380px]">
-        <div className="transition-transform duration-[6000ms] ease-in-out group-hover:-translate-y-[calc(100%-380px)] group-focus-visible:-translate-y-[calc(100%-380px)] motion-reduce:transition-none">
+        <div className="transition-transform duration-[6000ms] ease-in-out group-hover:-translate-y-[calc(100%-380px)] group-focus:-translate-y-[calc(100%-380px)] motion-reduce:transition-none">
           {children}
         </div>
       </div>

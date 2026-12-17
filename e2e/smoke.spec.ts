@@ -37,3 +37,28 @@ test('mobile menu opens and navigates', async ({ page }) => {
   await expect(page).toHaveURL(/\/contact$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Parlons de votre projet.' })).toBeVisible()
 })
+
+test('going back and forth to the home page does not pile up WebGL contexts', async ({ page }) => {
+  test.setTimeout(120_000)
+  const warnings: string[] = []
+  page.on('console', (m) => /WebGL/i.test(m.text()) && /too many|lost/i.test(m.text()) && warnings.push(m.text()))
+  await page.goto('/')
+  for (let i = 0; i < 18; i++) {
+    await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Contact' }).click()
+    await page.waitForTimeout(150)
+    await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Accueil' }).click()
+    await page.waitForTimeout(1500)
+  }
+  expect(warnings).toEqual([])
+})
+
+test('hero shape label is not hidden under the floating WhatsApp button', async ({ page }) => {
+  await page.goto('/')
+  const label = page.getByTestId('shape-label')
+  const btn = page.getByRole('link', { name: 'Écrire sur WhatsApp' })
+  const a = await label.boundingBox()
+  const b = await btn.boundingBox()
+  expect(a && b).toBeTruthy()
+  const overlap = a!.x < b!.x + b!.width && a!.x + a!.width > b!.x && a!.y < b!.y + b!.height && a!.y + a!.height > b!.y
+  expect(overlap).toBe(false)
+})

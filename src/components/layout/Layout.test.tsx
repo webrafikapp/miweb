@@ -62,3 +62,22 @@ test('mobile menu toggles and closes with Escape', () => {
   fireEvent.keyDown(document, { key: 'Escape' })
   expect(btn).toHaveAttribute('aria-expanded', 'false')
 })
+
+test('each page declares its own canonical URL', async () => {
+  renderAt('/webmaster')
+  await waitFor(() =>
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://gowebs.site/webmaster'),
+  )
+  expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe('https://gowebs.site/webmaster')
+})
+
+test('404 page asks search engines not to index it', async () => {
+  renderAt('/nimporte')
+  await waitFor(() => expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex'))
+})
+
+test('normal pages are indexable', async () => {
+  renderAt('/contact')
+  await waitFor(() => expect(document.title).toBe(fr.seo.contact.title))
+  expect(document.querySelector('meta[name="robots"]')).toBeNull()
+})

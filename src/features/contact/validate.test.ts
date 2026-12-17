@@ -5,13 +5,13 @@ import { validateContact, type ContactInput } from './validate'
 const ok: ContactInput = { nom: 'Samir', telephone: '', type: 'site', message: 'Un site pour mon café' }
 
 describe('validateContact', () => {
-  test.each(['06 39 08 33 15', '+212 639083315', '0639083315', '00212639083315', '07-11-22-33-44', ''])(
+  test.each(['06 39 08 33 15', '+212 639083315', '0639083315', '00212639083315', '07-11-22-33-44', '', '+212 (0)6 39 08 33 15', '212639083315', '0808 123456', '+34 612 345 678', '0031 6 12345678'])(
     'accepts phone %j',
     (telephone) => {
       expect(validateContact({ ...ok, telephone })).toEqual({})
     },
   )
-  test.each(['abc', '12345', '0839083315', '+33612345678'])('rejects phone %j', (telephone) => {
+  test.each(['abc', '12345', '0939083315', '+12', '06 39 08'])('rejects phone %j', (telephone) => {
     expect(validateContact({ ...ok, telephone }).telephone).toBe('Numéro invalide, exemple : 06 39 08 33 15.')
   })
   test('requires a name and a message', () => {

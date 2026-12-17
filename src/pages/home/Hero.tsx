@@ -36,7 +36,8 @@ export function Hero() {
       </div>
       <p
         aria-hidden="true"
-        className="absolute bottom-6 right-6 hidden text-[12px] text-muted transition-opacity duration-500 md:block"
+        data-testid="shape-label"
+        className="absolute bottom-7 right-28 hidden text-[12px] text-muted transition-opacity duration-500 md:block"
       >
         {t.shapes[shape]}
       </p>

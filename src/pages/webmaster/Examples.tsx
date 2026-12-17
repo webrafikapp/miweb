@@ -32,7 +32,7 @@ export function Examples() {
             style={{ transformPerspective: 1000 }}
             className={`min-w-0 ${i === 1 ? 'md:mt-10' : ''}`}
           >
-            <BrowserFrame url={s.url}>{s.el}</BrowserFrame>
+            <BrowserFrame url={s.url} label={`Exemple : ${s.label}`}>{s.el}</BrowserFrame>
             <p className="mt-3 text-[14px] text-muted">{s.label}</p>
           </motion.div>
         ))}
