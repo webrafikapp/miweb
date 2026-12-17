@@ -22,7 +22,7 @@ export function SplitTitle({
         <span key={wi} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">
             {[...w].map((c, ci) => (
-              <span key={ci} className="split-ch" style={{ animationDelay: `${delay + i++ * 0.03}s` }}>
+              <span key={ci} className="split-ch" style={{ animationDelay: `${delay + i++ * 0.018}s` }}>
                 {c}
               </span>
             ))}

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 const pages = [
-  { path: '/', h1: "Du site vitrine à l'application de gestion." },
+  { path: '/', h1: 'Je crée des sites web et des applications pour les entreprises du Rif.' },
   { path: '/webmaster', h1: 'Des sites web qui travaillent pour votre entreprise.' },
   { path: '/applications', h1: 'Des applications pour gérer votre activité.' },
   { path: '/contact', h1: 'Parlons de votre projet.' },

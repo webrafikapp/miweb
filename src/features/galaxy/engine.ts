@@ -98,9 +98,9 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     const mobile = w < 768
-    group.position.x = mobile ? 0 : 2.75
-    group.position.y = mobile ? 1.7 : 0
-    group.scale.setScalar(mobile ? 0.62 : 1)
+    group.position.x = mobile ? 0 : 3.05
+    group.position.y = mobile ? 2.55 : 0
+    group.scale.setScalar(mobile ? 0.55 : 0.95)
     if (!quality.animate) renderStatic()
   }
   const ro = new ResizeObserver(resize)

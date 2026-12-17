@@ -58,9 +58,9 @@ export const fr = {
 
   home: {
     hero: {
-      title: "Du site vitrine à l'application de gestion.",
+      title: 'Je crée des sites web et des applications pour les entreprises du Rif.',
       subtitle:
-        "Sites web et applications sur mesure pour les entreprises d'Al Hoceima et de tout le Maroc. Vous travaillez directement avec votre développeur.",
+        'Restaurants, pharmacies, salles de sport, commerces. Vous me parlez directement, je fais le travail, et je reste là après la mise en ligne.',
       ctaWeb: 'Créer mon site web',
       ctaApp: 'Créer mon application',
       shapes: {
@@ -72,42 +72,46 @@ export const fr = {
       },
     },
     whatIDo: {
-      title: 'Deux métiers, un seul interlocuteur.',
+      label: 'Ce que je fais',
       web: {
-        title: 'Sites web',
-        text: 'Pour être trouvé sur Google, rassurer vos clients et recevoir des demandes, même quand vous êtes fermé.',
-        items: ['Site vitrine pour un commerce ou un cabinet', 'Boutique en ligne avec paiement', 'Réservation pour un restaurant, un riad, un salon', 'Site en français, arabe et anglais'],
+        title: 'Des sites web',
+        text: 'Pour que vos clients vous trouvent sur Google, voient vos horaires, votre adresse et vos prix, et vous écrivent sur WhatsApp.',
+        items: ['Site vitrine', 'Boutique en ligne', 'Réservation', 'Site en plusieurs langues'],
         cta: 'Voir les sites web et les prix',
       },
       apps: {
-        title: 'Applications',
-        text: 'Pour arrêter les cahiers et les fichiers Excel : ventes, stock, clients et abonnements au même endroit.',
-        items: ['Pharmacie : stock, ventes, fournisseurs', 'Salle de sport : abonnements et pointage', 'Point de vente et gestion de stock', 'Gestion administrative d’entreprise'],
+        title: 'Des applications',
+        text: 'Pour remplacer le cahier et le fichier Excel : ventes, stock, clients et abonnements au même endroit.',
+        items: ['Pharmacie', 'Salle de sport', 'Point de vente et stock', 'Gestion d’entreprise'],
         cta: 'Voir les applications',
       },
     },
     about: {
-      title: 'Vous parlez directement avec votre développeur.',
-      p1: "Je m'appelle Rafik. Je conçois et je développe moi-même chaque site et chaque application GoWebs, depuis Al Hoceima.",
-      p2: "Pas d'intermédiaire, pas de commercial : vous m'écrivez sur WhatsApp, je vous réponds, et c'est moi qui fais le travail du premier appel jusqu'à la mise en ligne.",
-      cta: 'Écrire à Rafik sur WhatsApp',
+      label: 'Qui suis-je',
+      title: 'Rafik, développeur à Al Hoceima.',
+      p1: 'Plus de 10 ans que je crée des sites web et des applications. Je conçois et je code moi-même chaque projet GoWebs, pour des commerces et des entreprises d’ici.',
+      p2: 'Pas d’agence, pas de commercial entre nous. Quand vous m’écrivez sur WhatsApp, c’est moi qui réponds, en français, darija et espagnol.',
+      cta: 'Écrire à Rafik',
       alt: 'Rafik, fondateur de GoWebs',
+      message: 'Bonjour GoWebs, je souhaite parler de mon projet avec Rafik.',
     },
+    motto: "L'image de votre entreprise, c'est ce qui compte.",
     why: {
-      title: 'Ce que vous pouvez attendre de moi.',
+      label: 'Comment je travaille',
       items: [
-        { title: 'Des prix affichés', text: 'Le calculateur vous donne une estimation en dirhams avant même de me contacter. Pas de devis surprise.' },
-        { title: 'Une réponse rapide', text: 'Je réponds sur WhatsApp en moins de 24 h, et je vous explique tout sans jargon technique.' },
-        { title: 'Un suivi après la mise en ligne', text: '30 jours de support gratuit inclus, puis une maintenance mensuelle si vous le souhaitez.' },
-        { title: 'Votre site vous appartient', text: 'Vous recevez tous les accès : hébergement, domaine, administration.' },
+        { title: 'Des prix affichés', text: 'Le calculateur vous donne une estimation en dirhams avant même de m’écrire.' },
+        { title: 'Une réponse rapide', text: 'Je réponds sur WhatsApp en moins de 24 h, sans jargon technique.' },
+        { title: 'Un suivi après la mise en ligne', text: '30 jours de support inclus, puis une maintenance mensuelle si vous voulez.' },
+        { title: 'Tout vous appartient', text: 'Vous recevez tous les accès : hébergement, domaine, administration.' },
       ],
     },
     process: {
       title: 'Comment ça marche',
+      label: 'Les étapes',
       steps: [
         { title: 'On en parle', text: 'Vous m’expliquez votre activité sur WhatsApp. Je vous propose une solution et un prix clair.' },
-        { title: 'Je construis', text: 'Je démarre sous 48 h après confirmation. Vous validez chaque étape et demandez les ajustements.' },
-        { title: 'Mise en ligne', text: 'Votre site ou votre application est en ligne, avec une formation et 30 jours de support.' },
+        { title: 'Je construis', text: 'Je commence sous 48 h après votre accord. Vous voyez l’avancement et vous validez chaque étape.' },
+        { title: 'Mise en ligne', text: 'Votre site ou votre application est en ligne. Je vous montre comment l’utiliser, et je reste disponible.' },
       ],
     },
     finalCta: {
@@ -261,7 +265,7 @@ export const fr = {
     },
     rgym: {
       title: 'Ma solution pour les salles de sport',
-      text: 'Une application de bureau complète pour gérer votre salle sans abonnement mensuel.',
+      text: 'Une application de bureau complète pour gérer votre salle, sans abonnement mensuel. Elle est déjà utilisée dans plusieurs salles de sport.',
       features: [
         'Pointage par empreinte avec les terminaux ZKTeco (plusieurs appareils par IP et port)',
         'Membres, dates d’expiration et rapports PDF',
