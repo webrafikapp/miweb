@@ -260,7 +260,7 @@ export const fr = {
       pos: 'Point de vente & stock',
     },
     rgym: {
-      title: 'R-GYM, ma solution pour les salles de sport',
+      title: 'Ma solution pour les salles de sport',
       text: 'Une application de bureau complète pour gérer votre salle sans abonnement mensuel.',
       features: [
         'Pointage par empreinte avec les terminaux ZKTeco (plusieurs appareils par IP et port)',
