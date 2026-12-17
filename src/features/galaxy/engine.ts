@@ -99,8 +99,10 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     camera.updateProjectionMatrix()
     const mobile = w < 768
     group.position.x = mobile ? 0 : 3.05
-    group.position.y = mobile ? 2.55 : 0
-    group.scale.setScalar(mobile ? 0.55 : 0.95)
+    group.position.y = 0
+    // On phones the canvas is its own band above the text; the camera always sees ~8.3 units of height,
+    // so a fixed scale fills the band (tallest shape, the phone, is ~5.2 units).
+    group.scale.setScalar(mobile ? 1.05 : 0.95)
     if (!quality.animate) renderStatic()
   }
   const ro = new ResizeObserver(resize)

@@ -57,6 +57,9 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  footer :focus-visible {
+    outline-color: #ffffff;
+  }
   ::selection {
     background: rgb(35 64 232 / 0.18);
   }

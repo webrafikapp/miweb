@@ -41,3 +41,11 @@ test('states that hosting is not included', () => {
   render(<Calculator />)
   expect(document.body.textContent).toMatch(/hébergement à partir de 400 MAD\/an/i)
 })
+
+test('the chosen design option explains what it includes, visible on phones too', () => {
+  render(<Calculator />)
+  fireEvent.click(screen.getByLabelText(/Design premium/))
+  expect(screen.getByText('Animations et interactions avancées')).toBeVisible()
+  fireEvent.click(screen.getByLabelText(/SEO avancé/))
+  expect(screen.getByText('Recherche, vitesse, schema markup')).toBeVisible()
+})

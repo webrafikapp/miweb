@@ -36,7 +36,7 @@ function Choice({
   option: Option<string>
 }) {
   return (
-    <label className="relative cursor-pointer" title={option.hint}>
+    <label className="relative cursor-pointer">
       <input type={type} name={name} checked={checked} onChange={onChange} className="peer sr-only" />
       <span className="inline-flex items-baseline gap-1.5 border-b-2 border-transparent pb-1 text-[17px] text-muted transition-colors hover:text-ink peer-checked:border-blue peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-blue">
         {type === 'checkbox' && (
@@ -85,6 +85,10 @@ export function Calculator() {
                   />
                 ))}
               </div>
+              {(() => {
+                const hint = (OPTIONS[key] as Option<string>[]).find((o) => o.id === sel[key])?.hint
+                return hint ? <p className="mt-3 text-[14px] text-muted">{hint}</p> : null
+              })()}
             </fieldset>
           ))}
           <fieldset className="py-5">

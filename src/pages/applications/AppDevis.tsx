@@ -86,7 +86,7 @@ export function AppDevis() {
             value={activity}
             onChange={(e) => setActivity(e.target.value)}
             placeholder={t.activityPlaceholder}
-            className="w-full border-b border-ink bg-transparent py-2 text-[17px] text-ink placeholder:text-[#9a9ca3] focus:border-blue focus:outline-none"
+            className="w-full border-b border-ink bg-transparent py-2 text-[17px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_1px_0_0_#2340e8] focus:outline-none"
           />
         </div>
       </div>

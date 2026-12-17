@@ -6,7 +6,7 @@ import { validateContact, type ContactErrors, type ContactInput, type ProjectTyp
 import { mailtoLink, waLink } from '../../lib/links'
 
 const field =
-  'w-full border-0 border-b bg-transparent px-0 py-2.5 text-[17px] text-ink placeholder:text-[#9a9ca3] focus:border-blue focus:outline-none focus:ring-0'
+  'w-full border-0 border-b bg-transparent px-0 py-2.5 text-[17px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_1px_0_0_#2340e8] focus:outline-none focus:ring-0'
 
 export function ContactForm() {
   const t = fr.contact.form

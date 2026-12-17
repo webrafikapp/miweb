@@ -9,10 +9,10 @@ export function Hero() {
   const t = fr.home.hero
   const [shape, setShape] = useState<ShapeName>('galaxy')
   return (
-    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden md:min-h-[92svh] md:items-center">
-      <GalaxyCanvas className="absolute inset-0 -z-10" onShape={setShape} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[66%] bg-gradient-to-b from-paper/0 via-paper/95 to-paper md:hidden" />
-      <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-28 sm:px-9 md:pb-0 md:pt-20">
+    <section className="relative isolate flex flex-col overflow-hidden pt-16 md:min-h-[92svh] md:flex-row md:items-center md:pt-0">
+      {/* Phones: the galaxy gets its own band above the text. Desktop: full-bleed behind, on the right. */}
+      <GalaxyCanvas className="relative h-[36svh] min-h-[220px] w-full md:absolute md:inset-0 md:-z-10 md:h-auto" onShape={setShape} />
+      <div className="mx-auto w-full max-w-[1240px] px-5 pb-16 pt-6 sm:px-9 md:pb-0 md:pt-20">
         <div className="max-w-[540px]">
           <SplitTitle
             text={t.title}

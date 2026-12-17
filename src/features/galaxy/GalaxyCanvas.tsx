@@ -13,7 +13,7 @@ function supportsWebGL(): boolean {
   }
 }
 
-const glow = 'radial-gradient(circle at 72% 50%, rgba(35,64,232,.06) 0 22%, transparent 23%), #ffffff'
+const glow = '#ffffff'
 
 export default function GalaxyCanvas({
   className = '',

@@ -62,3 +62,12 @@ test('hero shape label is not hidden under the floating WhatsApp button', async 
   const overlap = a!.x < b!.x + b!.width && a!.x + a!.width > b!.x && a!.y < b!.y + b!.height && a!.y + a!.height > b!.y
   expect(overlap).toBe(false)
 })
+
+test('small phone: the hero title is below the galaxy, not on top of it', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('/')
+  const canvasBox = await page.locator('section canvas, [data-testid="galaxy-fallback"]').first().boundingBox()
+  const titleBox = await page.getByRole('heading', { level: 1 }).boundingBox()
+  expect(canvasBox && titleBox).toBeTruthy()
+  expect(titleBox!.y).toBeGreaterThanOrEqual(canvasBox!.y + canvasBox!.height - 1)
+})
