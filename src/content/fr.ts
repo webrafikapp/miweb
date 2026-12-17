@@ -1,0 +1,321 @@
+// Tous les textes visibles du site, en français.
+// Pour ajouter l'arabe ou l'anglais : créer ar.ts / en.ts avec la même forme.
+
+export const fr = {
+  nav: {
+    label: 'Navigation principale',
+    home: 'Accueil',
+    webmaster: 'Webmaster',
+    applications: 'Applications',
+    contact: 'Contact',
+    whatsapp: 'WhatsApp',
+    menu: 'Menu',
+    close: 'Fermer le menu',
+    skip: 'Aller au contenu',
+  },
+
+  floatingWhatsapp: 'Écrire sur WhatsApp',
+
+  footer: {
+    tagline: 'Sites web et applications sur mesure, conçus et développés à Al Hoceima.',
+    contactTitle: 'Contact',
+    pagesTitle: 'Pages',
+    location: 'Al Hoceima, Maroc',
+    rights: 'Tous droits réservés.',
+  },
+
+  seo: {
+    home: {
+      title: 'GoWebs — Sites web & applications sur mesure à Al Hoceima',
+      description:
+        "Création de sites web et d'applications de gestion sur mesure pour les entreprises d'Al Hoceima et de tout le Maroc. Prix clairs, contact direct avec votre développeur.",
+    },
+    webmaster: {
+      title: 'Création de site web — prix en MAD | GoWebs',
+      description:
+        'Site vitrine, e-commerce, réservation, multilingue : calculez le prix de votre site web en dirhams et parlons-en sur WhatsApp.',
+    },
+    applications: {
+      title: 'Applications de gestion sur mesure | GoWebs',
+      description:
+        'Applications pour pharmacie, salle de sport, point de vente, stock et entreprise. R-GYM, gestion de salle de sport avec pointage biométrique.',
+    },
+    contact: {
+      title: 'Contact | GoWebs',
+      description: 'Parlons de votre projet sur WhatsApp ou par email. Réponse en moins de 24 h.',
+    },
+    notFound: {
+      title: 'Page introuvable | GoWebs',
+      description: "Cette page n'existe pas.",
+    },
+  },
+
+  notFound: {
+    title: 'Cette page est sortie de son orbite.',
+    text: "L'adresse n'existe pas ou a changé.",
+    cta: "Revenir à l'accueil",
+  },
+
+  home: {
+    hero: {
+      title: "Du site vitrine à l'application de gestion.",
+      subtitle:
+        "Sites web et applications sur mesure pour les entreprises d'Al Hoceima et de tout le Maroc. Vous travaillez directement avec votre développeur.",
+      ctaWeb: 'Créer mon site web',
+      ctaApp: 'Créer mon application',
+      shapes: {
+        galaxy: '',
+        browser: 'Site web',
+        phone: 'Application mobile',
+        dashboard: 'Application de gestion',
+        logo: 'GoWebs',
+      },
+    },
+    whatIDo: {
+      title: 'Deux métiers, un seul interlocuteur.',
+      web: {
+        title: 'Sites web',
+        text: 'Pour être trouvé sur Google, rassurer vos clients et recevoir des demandes, même quand vous êtes fermé.',
+        items: ['Site vitrine pour un commerce ou un cabinet', 'Boutique en ligne avec paiement', 'Réservation pour un restaurant, un riad, un salon', 'Site en français, arabe et anglais'],
+        cta: 'Voir les sites web et les prix',
+      },
+      apps: {
+        title: 'Applications',
+        text: 'Pour arrêter les cahiers et les fichiers Excel : ventes, stock, clients et abonnements au même endroit.',
+        items: ['Pharmacie : stock, ventes, fournisseurs', 'Salle de sport : abonnements et pointage', 'Point de vente et gestion de stock', 'Gestion administrative d’entreprise'],
+        cta: 'Voir les applications',
+      },
+    },
+    about: {
+      title: 'Vous parlez directement avec votre développeur.',
+      p1: "Je m'appelle Rafik. Je conçois et je développe moi-même chaque site et chaque application GoWebs, depuis Al Hoceima.",
+      p2: "Pas d'intermédiaire, pas de commercial : vous m'écrivez sur WhatsApp, je vous réponds, et c'est moi qui fais le travail du premier appel jusqu'à la mise en ligne.",
+      cta: 'Écrire à Rafik sur WhatsApp',
+      alt: 'Rafik, fondateur de GoWebs',
+    },
+    why: {
+      title: 'Ce que vous pouvez attendre de moi.',
+      items: [
+        { title: 'Des prix affichés', text: 'Le calculateur vous donne une estimation en dirhams avant même de me contacter. Pas de devis surprise.' },
+        { title: 'Une réponse rapide', text: 'Je réponds sur WhatsApp en moins de 24 h, et je vous explique tout sans jargon technique.' },
+        { title: 'Un suivi après la mise en ligne', text: '30 jours de support gratuit inclus, puis une maintenance mensuelle si vous le souhaitez.' },
+        { title: 'Votre site vous appartient', text: 'Vous recevez tous les accès : hébergement, domaine, administration.' },
+      ],
+    },
+    process: {
+      title: 'Comment ça marche',
+      steps: [
+        { title: 'On en parle', text: 'Vous m’expliquez votre activité sur WhatsApp. Je vous propose une solution et un prix clair.' },
+        { title: 'Je construis', text: 'Je démarre sous 48 h après confirmation. Vous validez chaque étape et demandez les ajustements.' },
+        { title: 'Mise en ligne', text: 'Votre site ou votre application est en ligne, avec une formation et 30 jours de support.' },
+      ],
+    },
+    finalCta: {
+      title: 'Un projet en tête ?',
+      text: 'Décrivez-le en deux lignes sur WhatsApp. Je vous réponds avec une première estimation.',
+      cta: 'Décrire mon projet sur WhatsApp',
+      message: 'Bonjour GoWebs, j’ai un projet et j’aimerais en parler.',
+    },
+  },
+
+  webmaster: {
+    intro: {
+      title: 'Des sites web qui travaillent pour votre entreprise.',
+      text: 'Chaque site est conçu pour votre activité, rapide sur mobile et facile à mettre à jour.',
+      cta: 'Calculer mon devis',
+    },
+    services: {
+      title: 'Ce que je peux créer',
+      items: [
+        { title: 'Site vitrine', text: 'Présenter votre activité, vos horaires, votre adresse sur Google Maps.' },
+        { title: 'E-commerce', text: 'Vendre en ligne avec panier, paiement et suivi des commandes.' },
+        { title: 'Portfolio', text: 'Montrer vos réalisations : photographe, architecte, artisan.' },
+        { title: 'Blog', text: 'Publier des articles et attirer des visiteurs depuis Google.' },
+        { title: 'Réservation', text: 'Tables, chambres, rendez-vous : vos clients réservent seuls.' },
+        { title: 'Espace membre', text: 'Un accès privé pour vos clients ou adhérents.' },
+        { title: 'Multilingue', text: 'Français, arabe, anglais, espagnol.' },
+        { title: 'SEO', text: 'Être trouvé sur Google par les clients de votre ville.' },
+      ],
+    },
+    examples: {
+      title: 'Exemples de réalisations possibles',
+      text: 'Survolez une fenêtre pour faire défiler le site.',
+      disclaimer: 'Projets fictifs, créés pour illustrer ce que je peux réaliser.',
+    },
+    calculator: {
+      title: 'Calculez votre devis',
+      text: "Choisissez vos options : le prix s'affiche en direct, en dirhams.",
+      groups: { type: 'Type de site', pages: 'Nombre de pages', design: 'Design', seo: 'Référencement (SEO)', extras: 'Options' },
+      estimateLabel: 'Estimation',
+      note: 'Estimation pour la création. Le prix final peut varier.',
+      yearly: 'Frais annuels non inclus : hébergement à partir de 400 MAD/an, nom de domaine à partir de 150 MAD/an.',
+      autonomy: 'Autonomie totale : vous recevez tous les accès pour renouveler vous-même hébergement et domaine.',
+      tranquility: 'Option « Tranquillité » : je gère les renouvellements et la maintenance technique, pour un frais unique de 500 MAD au début du projet.',
+      cta: 'Discuter de ce devis',
+    },
+    included: {
+      title: 'Inclus dans chaque site',
+      items: [
+        'Design adapté au mobile, à la tablette et à l’ordinateur',
+        'Certificat SSL (cadenas https)',
+        'Formation pour modifier vos textes et images',
+        '30 jours de support gratuit après la mise en ligne',
+        'Petits ajustements pendant le projet',
+        'Intégration WhatsApp, Google Maps, paiement en ligne ou réservation selon vos besoins',
+      ],
+      other: 'Une autre intégration (CRM, logiciel de caisse…) ? Sur devis.',
+    },
+    payment: {
+      title: 'Paiement en trois fois',
+      steps: [
+        { pct: '30 %', title: 'Lancement', text: 'On confirme le projet, je commence le design.' },
+        { pct: '40 %', title: 'Version de démonstration', text: 'Vous testez le site et demandez vos ajustements.' },
+        { pct: '30 %', title: 'Mise en ligne', text: 'Après les derniers tests, le site est publié.' },
+      ],
+      discount: '5 % de remise si vous réglez la totalité au démarrage.',
+    },
+    delays: {
+      title: 'Délais',
+      items: [
+        { label: 'Site vitrine', value: '2 à 3 semaines' },
+        { label: 'E-commerce', value: '6 à 8 semaines' },
+        { label: 'Démarrage', value: 'sous 48 h après confirmation' },
+      ],
+    },
+    after: {
+      title: 'Après la mise en ligne',
+      text: '30 jours de support gratuit pour vos questions et petites corrections. Ensuite, une maintenance mensuelle à partir de 990 MAD/mois : mises à jour de sécurité, sauvegardes, support prioritaire et heures de développement.',
+    },
+    tech: {
+      title: 'Technologies',
+      text: 'Je choisis l’outil adapté à votre projet, pas l’inverse.',
+      items: ['WordPress', 'WooCommerce', 'React', 'Node.js', 'Laravel', 'Python'],
+    },
+    faq: {
+      title: 'Questions fréquentes',
+      items: [
+        {
+          q: 'Que comprend le prix ? Y a-t-il des frais cachés ?',
+          a: "Le prix couvre la création : design, développement, mise en ligne, formation et 30 jours de support. L'hébergement (à partir de 400 MAD/an) et le nom de domaine (à partir de 150 MAD/an) ne sont pas inclus : vous les payez directement, ou je m'en occupe avec l'option Tranquillité.",
+        },
+        {
+          q: 'Combien de temps faut-il ?',
+          a: 'Un site vitrine prend 2 à 3 semaines, une boutique en ligne 6 à 8 semaines. Je démarre sous 48 h après votre confirmation.',
+        },
+        {
+          q: 'Dois-je tout payer d’avance ?',
+          a: 'Non. Le paiement se fait en trois fois : 30 % au lancement, 40 % à la version de démonstration, 30 % à la mise en ligne. Si vous préférez tout régler au début, vous avez 5 % de remise.',
+        },
+        {
+          q: 'Puis-je demander des modifications en cours de projet ?',
+          a: "Oui. Les ajustements raisonnables sont inclus. Si vous voulez ajouter une fonctionnalité qui n'était pas prévue, je vous donne un prix avant de commencer.",
+        },
+        {
+          q: 'Quelles technologies utilisez-vous ?',
+          a: 'WordPress pour les sites vitrines et les blogs, WooCommerce pour les boutiques, React et Node.js pour les sites interactifs, Laravel et Python pour les applications.',
+        },
+        {
+          q: 'Et après la mise en ligne ?',
+          a: 'Vous avez 30 jours de support gratuit. Ensuite, je propose une maintenance mensuelle à partir de 990 MAD/mois, sans engagement de longue durée.',
+        },
+        {
+          q: 'Pouvez-vous connecter mon site à d’autres services ?',
+          a: 'WhatsApp, Google Maps, paiement en ligne et réservation sont prévus. Pour un autre service (CRM, logiciel de caisse, emailing…), je regarde ce qui est possible et je vous fais un devis.',
+        },
+        {
+          q: 'Puis-je avoir des animations comme sur ce site ?',
+          a: 'Oui, c’est l’option Design premium du calculateur. On en parle ensemble pour choisir le niveau d’animation adapté à votre image.',
+        },
+      ],
+    },
+    finalCta: {
+      title: 'Votre site, en ligne dans quelques semaines.',
+      cta: 'Parler de mon site sur WhatsApp',
+      message: 'Bonjour GoWebs, je souhaite créer un site web.',
+    },
+  },
+
+  applications: {
+    intro: {
+      title: 'Des applications pour gérer votre activité.',
+      text: 'Fini les cahiers et les fichiers Excel éparpillés. Une application faite pour votre façon de travailler, sur ordinateur, sur le web ou sur mobile.',
+      cta: 'Demander un devis',
+    },
+    types: {
+      title: 'Ce que je développe',
+      items: [
+        { title: 'Restaurant', text: 'Commandes, menu, caisse, tickets cuisine.' },
+        { title: 'Pharmacie', text: 'Stock, ventes, fournisseurs, alertes de rupture et de péremption.' },
+        { title: 'Point de vente & stock', text: 'Caisse, inventaire, entrées et sorties de marchandises.' },
+        { title: 'Salle de sport', text: 'Abonnements, pointage biométrique, paiements.' },
+        { title: 'Gestion d’entreprise', text: 'Clients, factures, documents, tâches administratives.' },
+        { title: 'Applications web et mobiles', text: 'Un outil sur mesure accessible partout.' },
+      ],
+    },
+    examples: {
+      title: 'Exemples d’interfaces',
+      disclaimer: 'Interfaces fictives, créées pour illustrer ce que je peux réaliser.',
+      rgym: 'R-GYM, salle de sport',
+      pharmacie: 'Pharmacie',
+      pos: 'Point de vente & stock',
+    },
+    rgym: {
+      title: 'R-GYM, ma solution pour les salles de sport',
+      text: 'Une application de bureau complète pour gérer votre salle sans abonnement mensuel.',
+      features: [
+        'Pointage par empreinte avec les terminaux ZKTeco (plusieurs appareils par IP et port)',
+        'Membres, dates d’expiration et rapports PDF',
+        'Programmes d’entraînement et suivi des niveaux',
+        'Paiements, historique et statistiques',
+        'Synchronisation des utilisateurs et des pointages avec les terminaux',
+        'Base de données locale SQLite sécurisée',
+      ],
+      license: 'Licence à vie, mises à jour gratuites incluses.',
+      tech: 'Développée en Python avec CustomTkinter.',
+      cta: 'Demander une démo',
+      mailSubject: 'Démo R-GYM',
+      mailBody: 'Bonjour GoWebs, je souhaite une démonstration de R-GYM.',
+    },
+    devis: {
+      title: 'Demandez votre devis',
+      text: 'Prix sur devis : chaque application est adaptée à votre activité.',
+      typeLabel: 'Type d’application',
+      formatLabel: 'Sur quel support ?',
+      activityLabel: 'Votre activité en une phrase (facultatif)',
+      activityPlaceholder: 'Ex. : pharmacie avec deux employés à Imzouren',
+      chooseType: 'Choisissez un type d’application.',
+      cta: 'Demander le prix sur WhatsApp',
+    },
+    finalCta: {
+      title: 'Une idée d’application ?',
+      cta: 'En parler sur WhatsApp',
+      message: 'Bonjour GoWebs, j’ai une idée d’application.',
+    },
+  },
+
+  contact: {
+    title: 'Parlons de votre projet.',
+    text: 'Le plus simple est WhatsApp : je réponds en moins de 24 h. Vous pouvez aussi utiliser le formulaire.',
+    whatsappTitle: 'WhatsApp',
+    whatsappCta: 'Ouvrir WhatsApp',
+    emailTitle: 'Email',
+    locationTitle: 'Où',
+    form: {
+      title: 'Formulaire',
+      nom: 'Nom',
+      telephone: 'Téléphone (facultatif)',
+      type: 'Type de projet',
+      message: 'Message',
+      sendWhatsapp: 'Envoyer sur WhatsApp',
+      sendEmail: 'Envoyer par email',
+      types: { site: 'Site web', application: 'Application', rgym: 'R-GYM', autre: 'Autre' },
+      errors: {
+        nom: 'Indiquez votre nom.',
+        message: 'Écrivez quelques mots sur votre projet.',
+        telephone: 'Numéro invalide, exemple : 06 39 08 33 15.',
+      },
+    },
+  },
+} as const
+
+export type Fr = typeof fr
