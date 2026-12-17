@@ -40,3 +40,15 @@ test('galaxy spiral stays within radius 4 and is flat', () => {
     expect(Math.abs(g[i * 3 + 1])).toBeLessThan(0.3)
   }
 })
+
+test('buildShapesAsync yields between shapes and returns the same shape set', async () => {
+  const { buildShapesAsync } = await import('./shapes')
+  let yields = 0
+  const shapes = await buildShapesAsync(500, () => {
+    yields++
+    return Promise.resolve()
+  })
+  expect(Object.keys(shapes).sort()).toEqual(['browser', 'dashboard', 'galaxy', 'logo', 'phone'])
+  for (const arr of Object.values(shapes)) expect(arr.length).toBe(1500)
+  expect(yields).toBeGreaterThanOrEqual(4)
+})

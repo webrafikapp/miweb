@@ -39,16 +39,22 @@ export default function GalaxyCanvas({
 
     ;(async () => {
       try {
+        // Start after the page is loaded and the browser is idle, so the text shows first.
+        if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }))
+        await new Promise((r) => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 300)))
         await document.fonts?.ready
-        const { createGalaxy } = await import('./engine')
+        const [{ createGalaxy }, { buildShapesAsync }] = await Promise.all([import('./engine'), import('./shapes')])
         if (disposed) return
         const quality = getQuality({
           width: window.innerWidth,
           cores: navigator.hardwareConcurrency || 4,
           reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         })
+        const shapes = await buildShapesAsync(quality.count)
+        if (disposed) return
         handle = createGalaxy(canvas, {
           quality,
+          shapes,
           interactionTarget: canvas.closest<HTMLElement>('section') ?? canvas.parentElement ?? canvas,
           onShape: (n) => onShapeRef.current?.(n),
         })

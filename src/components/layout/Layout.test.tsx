@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, test } from 'vitest'
 import App from '../../App'
@@ -48,9 +48,9 @@ test('footer shows phone and email', () => {
   expect(footer.textContent).toContain(SITE.email)
 })
 
-test('document title follows the route', () => {
+test('document title follows the route', async () => {
   renderAt('/webmaster')
-  expect(document.title).toBe(fr.seo.webmaster.title)
+  await waitFor(() => expect(document.title).toBe(fr.seo.webmaster.title))
 })
 
 test('mobile menu toggles and closes with Escape', () => {

@@ -69,10 +69,9 @@ function galaxy(count: number): Float32Array {
   return o
 }
 
-export function buildShapes(count: number): Record<ShapeName, Float32Array> {
-  return {
-    galaxy: galaxy(count),
-    browser: sample(
+const BUILDERS: Record<ShapeName, (count: number) => Float32Array> = {
+    galaxy: (count) => galaxy(count),
+    browser: (count) => sample(
       count,
       640,
       420,
@@ -108,7 +107,7 @@ export function buildShapes(count: number): Record<ShapeName, Float32Array> {
       },
       0.0095,
     ),
-    phone: sample(
+    phone: (count) => sample(
       count,
       300,
       560,
@@ -138,7 +137,7 @@ export function buildShapes(count: number): Record<ShapeName, Float32Array> {
       },
       0.0092,
     ),
-    dashboard: sample(
+    dashboard: (count) => sample(
       count,
       640,
       420,
@@ -169,7 +168,7 @@ export function buildShapes(count: number): Record<ShapeName, Float32Array> {
       },
       0.0095,
     ),
-    logo: sample(
+    logo: (count) => sample(
       count,
       900,
       220,
@@ -182,5 +181,25 @@ export function buildShapes(count: number): Record<ShapeName, Float32Array> {
       0.0085,
       0.5,
     ),
+}
+
+export function buildShapes(count: number): Record<ShapeName, Float32Array> {
+  const out = {} as Record<ShapeName, Float32Array>
+  for (const name of Object.keys(BUILDERS) as ShapeName[]) out[name] = BUILDERS[name](count)
+  return out
+}
+
+const nextTask = () => new Promise<void>((r) => setTimeout(r, 0))
+
+/** Same as buildShapes, but gives the main thread back between shapes (no long blocking task). */
+export async function buildShapesAsync(
+  count: number,
+  yieldFn: () => Promise<void> = nextTask,
+): Promise<Record<ShapeName, Float32Array>> {
+  const out = {} as Record<ShapeName, Float32Array>
+  for (const name of Object.keys(BUILDERS) as ShapeName[]) {
+    await yieldFn()
+    out[name] = BUILDERS[name](count)
   }
+  return out
 }

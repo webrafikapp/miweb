@@ -4,7 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { FRAGMENT, VERTEX } from './shaders'
 import type { Quality } from './quality'
-import { buildShapes, type ShapeName } from './shapes'
+import type { ShapeName } from './shapes'
 
 const SEQUENCE: ShapeName[] = ['galaxy', 'browser', 'phone', 'dashboard', 'logo']
 const HOLD = 4.6 // seconds per shape
@@ -12,6 +12,7 @@ const MORPH = 1.9 // seconds per transition
 
 export interface GalaxyOptions {
   quality: Quality
+  shapes: Record<ShapeName, Float32Array>
   interactionTarget?: HTMLElement
   onShape?: (name: ShapeName) => void
 }
@@ -24,7 +25,7 @@ export interface GalaxyHandle {
 export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): GalaxyHandle {
   const { quality } = opts
   const N = quality.count
-  const shapes = buildShapes(N)
+  const { shapes } = opts
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality.pixelRatio))
@@ -48,7 +49,7 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     uTime: { value: 0 },
     uMouse: { value: new THREE.Vector3(99, 99, 0) },
     uMS: { value: 0 },
-    uSize: { value: 24 },
+    uSize: { value: quality.bloom ? 24 : 30 },
     uPR: { value: renderer.getPixelRatio() },
     uAlpha: { value: 1 },
     uC1: { value: new THREE.Color(0x22d3ee) },
@@ -69,10 +70,14 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   group.add(points)
   scene.add(group)
 
-  const composer = new EffectComposer(renderer)
-  composer.addPass(new RenderPass(scene, camera))
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), quality.bloom, 0.55, 0.08)
-  composer.addPass(bloom)
+  // Bloom (glow) only on capable devices; light mode renders directly.
+  const composer = quality.bloom ? new EffectComposer(renderer) : null
+  const bloom = quality.bloom ? new UnrealBloomPass(new THREE.Vector2(256, 256), quality.bloom, 0.55, 0.08) : null
+  if (composer && bloom) {
+    composer.addPass(new RenderPass(scene, camera))
+    composer.addPass(bloom)
+  }
+  const draw = (): void => (composer ? composer.render() : renderer.render(scene, camera))
 
   // --- morphing ---
   let index = 0
@@ -125,14 +130,14 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     const h = canvas.clientHeight
     if (!w || !h) return
     renderer.setSize(w, h, false)
-    composer.setSize(w, h)
+    composer?.setSize(w, h)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     mobile = w < 768
     group.position.x = mobile ? 0 : 2.75
     group.position.y = mobile ? 1.7 : 0
     group.scale.setScalar(mobile ? 0.62 : 1)
-    u.uAlpha.value = mobile ? 0.5 : 1
+    u.uAlpha.value = (mobile ? 0.75 : 1) * (quality.bloom ? 1 : 1.9)
     if (!quality.animate) renderStatic()
   }
   const ro = new ResizeObserver(resize)
@@ -141,7 +146,7 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   function renderStatic() {
     group.rotation.set(0.95, 0.4, 0)
     u.uTime.value = 0
-    composer.render()
+    draw()
   }
 
   // --- loop ---
@@ -180,7 +185,7 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     group.rotation.y = gal
       ? t * 0.18
       : group.rotation.y + (Math.sin(t * 0.5) * 0.2 + px * 0.4 - group.rotation.y) * 0.05
-    composer.render()
+    draw()
   }
 
   resize()
@@ -201,8 +206,8 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
       target.removeEventListener('pointercancel', onLeave)
       geo.dispose()
       material.dispose()
-      bloom.dispose()
-      composer.dispose()
+      bloom?.dispose()
+      composer?.dispose()
       renderer.dispose()
     },
   }

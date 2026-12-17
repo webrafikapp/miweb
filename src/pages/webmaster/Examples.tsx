@@ -30,7 +30,7 @@ export function Examples() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.9, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
             style={{ transformPerspective: 1000 }}
-            className={i === 1 ? 'md:mt-10' : ''}
+            className={`min-w-0 ${i === 1 ? 'md:mt-10' : ''}`}
           >
             <BrowserFrame url={s.url}>{s.el}</BrowserFrame>
             <p className="mt-3 text-[14px] text-muted">{s.label}</p>
