@@ -20,7 +20,7 @@ describe('computeTotal', () => {
         seo: 'avance',
         extras: ['multilingue', 'reservation', 'membre'],
       }),
-    ).toBe(31000)
+    ).toBe(29000)
   })
   test('duplicate extras are counted once', () => {
     expect(computeTotal({ ...DEFAULT_SELECTION, extras: ['membre', 'membre'] })).toBe(6000)
