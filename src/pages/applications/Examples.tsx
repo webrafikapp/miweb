@@ -1,5 +1,5 @@
 import { AppWindow } from '../../components/mockups/AppWindow'
-import { H2, Section } from '../../components/ui/Section'
+import { H2, SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 import { PharmacieWindow } from './mockups/PharmacieWindow'
 import { PointDeVenteWindow } from './mockups/PointDeVenteWindow'
@@ -13,7 +13,7 @@ export function AppExamples() {
     { title: 'Caisse — Vente', caption: t.pos, el: <PointDeVenteWindow /> },
   ]
   return (
-    <Section labelledBy="app-examples-title">
+    <SectionRow label={t.label} labelledBy="app-examples-title">
       <H2 id="app-examples-title">{t.title}</H2>
       <div
         tabIndex={0}
@@ -29,7 +29,7 @@ export function AppExamples() {
           </div>
         ))}
       </div>
-      <p className="mt-6 text-[13px] text-muted/80">{t.disclaimer}</p>
-    </Section>
+      <p className="mt-6 text-[14px] text-muted">{t.disclaimer}</p>
+    </SectionRow>
   )
 }

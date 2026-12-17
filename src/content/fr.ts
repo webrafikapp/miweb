@@ -259,6 +259,7 @@ export const fr = {
       ],
     },
     examples: {
+      label: 'Exemples',
       title: 'Exemples d’interfaces',
       disclaimer: 'Interfaces fictives, créées pour illustrer ce que je peux réaliser.',
       rgym: 'R-GYM, salle de sport',
@@ -283,6 +284,7 @@ export const fr = {
       mailBody: 'Bonjour GoWebs, je souhaite une démonstration de R-GYM.',
     },
     devis: {
+      label: 'Votre devis',
       title: 'Demandez votre devis',
       text: 'Prix sur devis : chaque application est adaptée à votre activité.',
       typeLabel: 'Type d’application',

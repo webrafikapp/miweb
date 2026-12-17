@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { WhatsAppIcon } from '../../components/icons'
-import { buttonClasses } from '../../components/ui/Button'
-import { H2, Section } from '../../components/ui/Section'
+import { WaDot, buttonClasses } from '../../components/ui/Button'
+import { H2, SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 import {
   ACTIVITY_MAX,
@@ -13,8 +12,8 @@ import {
 } from '../../features/app-devis/message'
 import { waLink } from '../../lib/links'
 
-const chip =
-  'cursor-pointer rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-[15px] transition-colors hover:border-violet/50 peer-checked:border-violet peer-checked:bg-[linear-gradient(90deg,rgba(34,211,238,.14),rgba(139,92,246,.22))] peer-focus-visible:ring-2 peer-focus-visible:ring-cyan block'
+const word =
+  'inline-block border-b-2 border-transparent pb-1 text-[17px] text-muted transition-colors hover:text-ink peer-checked:border-blue peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-blue cursor-pointer'
 
 export function AppDevis() {
   const t = fr.applications.devis
@@ -26,15 +25,14 @@ export function AppDevis() {
   const href = type ? waLink(buildAppDevisMessage({ type, formats, activity })) : '#devis-app'
 
   return (
-    <Section id="devis-app" labelledBy="devis-app-title">
-      <div className="relative overflow-hidden rounded-3xl border border-line bg-surface/60 p-6 sm:p-10">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet/15 blur-3xl" />
-        <H2 id="devis-app-title">{t.title}</H2>
-        <p className="mt-4 text-muted">{t.text}</p>
+    <SectionRow id="devis-app" label={t.label} labelledBy="devis-app-title">
+      <H2 id="devis-app-title">{t.title}</H2>
+      <p className="mt-4 text-[17px] text-muted">{t.text}</p>
 
-        <fieldset className="mt-9">
-          <legend className="mb-3 text-[14px] font-semibold">{t.typeLabel}</legend>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 max-w-3xl divide-y divide-line border-y border-line">
+        <fieldset className="py-5">
+          <legend className="float-left mb-3 w-full text-[13px] text-muted">{t.typeLabel}</legend>
+          <div className="clear-left flex flex-wrap gap-x-6 gap-y-3">
             {APP_TYPES.map((o) => (
               <label key={o.id} className="relative">
                 <input
@@ -47,20 +45,20 @@ export function AppDevis() {
                     setShowError(false)
                   }}
                 />
-                <span className={chip}>{o.label}</span>
+                <span className={word}>{o.label}</span>
               </label>
             ))}
           </div>
           {showError && !type && (
-            <p role="alert" className="mt-3 text-[14px] text-pink">
+            <p role="alert" className="mt-3 text-[14px] text-error">
               {t.chooseType}
             </p>
           )}
         </fieldset>
 
-        <fieldset className="mt-8">
-          <legend className="mb-3 text-[14px] font-semibold">{t.formatLabel}</legend>
-          <div className="flex flex-wrap gap-2.5">
+        <fieldset className="py-5">
+          <legend className="float-left mb-3 w-full text-[13px] text-muted">{t.formatLabel}</legend>
+          <div className="clear-left flex flex-wrap gap-x-6 gap-y-3">
             {APP_FORMATS.map((o) => (
               <label key={o.id} className="relative">
                 <input
@@ -71,14 +69,14 @@ export function AppDevis() {
                     setFormats((f) => (f.includes(o.id) ? f.filter((x) => x !== o.id) : [...f, o.id]))
                   }
                 />
-                <span className={chip}>{o.label}</span>
+                <span className={word}>{o.label}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
-        <div className="mt-8">
-          <label htmlFor="app-activity" className="mb-3 block text-[14px] font-semibold">
+        <div className="py-5">
+          <label htmlFor="app-activity" className="mb-3 block text-[13px] text-muted">
             {t.activityLabel}
           </label>
           <textarea
@@ -88,26 +86,26 @@ export function AppDevis() {
             value={activity}
             onChange={(e) => setActivity(e.target.value)}
             placeholder={t.activityPlaceholder}
-            className="w-full max-w-2xl rounded-xl border border-line bg-night/60 px-4 py-3 text-[15px] text-text placeholder:text-muted/60 focus:border-violet focus:outline-none"
+            className="w-full border-b border-ink bg-transparent py-2 text-[17px] text-ink placeholder:text-[#9a9ca3] focus:border-blue focus:outline-none"
           />
         </div>
-
-        <a
-          href={href}
-          aria-disabled={!type}
-          {...(type ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          onClick={(e) => {
-            if (!type) {
-              e.preventDefault()
-              setShowError(true)
-            }
-          }}
-          className={`${buttonClasses('whatsapp')} mt-8 ${type ? '' : 'opacity-60'}`}
-        >
-          <WhatsAppIcon width={20} height={20} />
-          {t.cta}
-        </a>
       </div>
-    </Section>
+
+      <a
+        href={href}
+        aria-disabled={!type}
+        {...(type ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        onClick={(e) => {
+          if (!type) {
+            e.preventDefault()
+            setShowError(true)
+          }
+        }}
+        className={`${buttonClasses('whatsapp')} mt-9 ${type ? '' : 'opacity-50'}`}
+      >
+        <WaDot />
+        {t.cta}
+      </a>
+    </SectionRow>
   )
 }

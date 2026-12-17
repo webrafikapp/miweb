@@ -1,13 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { MailIcon, WhatsAppIcon } from '../../components/icons'
-import { buttonClasses } from '../../components/ui/Button'
+import { WaDot, buttonClasses } from '../../components/ui/Button'
 import { fr } from '../../content/fr'
 import { buildContactMessage, projectLabel } from '../../features/contact/message'
 import { validateContact, type ContactErrors, type ContactInput, type ProjectType } from '../../features/contact/validate'
 import { mailtoLink, waLink } from '../../lib/links'
 
 const field =
-  'w-full rounded-xl border bg-night/60 px-4 py-3 text-[15px] text-text placeholder:text-muted/60 focus:border-violet focus:outline-none'
+  'w-full border-0 border-b bg-transparent px-0 py-2.5 text-[17px] text-ink placeholder:text-[#9a9ca3] focus:border-blue focus:outline-none focus:ring-0'
 
 export function ContactForm() {
   const t = fr.contact.form
@@ -41,7 +40,7 @@ export function ContactForm() {
 
   const err = (k: keyof ContactInput) =>
     errors[k] ? (
-      <p id={`c-${k}-err`} className="mt-2 text-[13px] text-pink">
+      <p id={`c-${k}-err`} className="mt-2 text-[13px] text-error">
         {errors[k]}
       </p>
     ) : null
@@ -49,13 +48,13 @@ export function ContactForm() {
     'aria-invalid': errors[k] ? true : undefined,
     'aria-describedby': errors[k] ? `c-${k}-err` : undefined,
   })
-  const border = (k: keyof ContactInput) => (errors[k] ? 'border-pink/70' : 'border-line')
+  const border = (k: keyof ContactInput) => (errors[k] ? 'border-error' : 'border-ink')
 
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="space-y-8">
+      <div className="grid gap-8 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-nom" className="mb-2 block text-[14px] font-semibold">
+          <label htmlFor="c-nom" className="block text-[13px] text-muted">
             {t.nom}
           </label>
           <input
@@ -69,7 +68,7 @@ export function ContactForm() {
           {err('nom')}
         </div>
         <div>
-          <label htmlFor="c-telephone" className="mb-2 block text-[14px] font-semibold">
+          <label htmlFor="c-telephone" className="block text-[13px] text-muted">
             {t.telephone}
           </label>
           <input
@@ -87,24 +86,24 @@ export function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="c-type" className="mb-2 block text-[14px] font-semibold">
+        <label htmlFor="c-type" className="block text-[13px] text-muted">
           {t.type}
         </label>
         <select
           id="c-type"
           value={v.type}
           onChange={(e) => update('type', e.target.value as ProjectType)}
-          className={`${field} border-line`}
+          className={`${field} border-ink`}
         >
           {(Object.keys(t.types) as ProjectType[]).map((k) => (
-            <option key={k} value={k} className="bg-surface">
+            <option key={k} value={k}>
               {t.types[k]}
             </option>
           ))}
         </select>
       </div>
       <div>
-        <label htmlFor="c-message" className="mb-2 block text-[14px] font-semibold">
+        <label htmlFor="c-message" className="block text-[13px] text-muted">
           {t.message}
         </label>
         <textarea
@@ -117,14 +116,13 @@ export function ContactForm() {
         />
         {err('message')}
       </div>
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
         <button type="submit" className={buttonClasses('whatsapp')}>
-          <WhatsAppIcon width={20} height={20} />
+          <WaDot />
           {t.sendWhatsapp}
         </button>
         <button type="button" onClick={() => send('email')} className={buttonClasses('link')}>
-          <MailIcon width={18} height={18} />
-          {t.sendEmail}
+                    {t.sendEmail}
         </button>
       </div>
     </form>

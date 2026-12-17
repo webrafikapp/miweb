@@ -6,15 +6,17 @@ import { useSeo } from '../lib/useSeo'
 export default function NotFound() {
   useSeo('notFound')
   return (
-    <div className="flex min-h-[80vh] flex-col items-center justify-center px-5 pt-24 text-center">
-      <LogoMark size={96} />
-      <h1 className="mt-8 max-w-xl font-display text-[clamp(1.4rem,3.5vw,2.2rem)] leading-tight">
-        {fr.notFound.title}
-      </h1>
-      <p className="mt-4 text-muted">{fr.notFound.text}</p>
-      <ButtonLink to="/" className="mt-8">
-        {fr.notFound.cta}
-      </ButtonLink>
+    <div className="px-5 pb-28 pt-36 sm:px-9 md:pt-44">
+      <div className="mx-auto max-w-[1240px]">
+        <LogoMark size={72} />
+        <h1 className="mt-10 max-w-[18ch] font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-[1.02]">
+          {fr.notFound.title}
+        </h1>
+        <p className="mt-6 text-[18px] text-muted">{fr.notFound.text}</p>
+        <ButtonLink to="/" className="mt-9">
+          {fr.notFound.cta}
+        </ButtonLink>
+      </div>
     </div>
   )
 }

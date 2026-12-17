@@ -1,4 +1,4 @@
-import { MailIcon, PinIcon, WhatsAppIcon } from '../components/icons'
+import { WaDot } from '../components/ui/Button'
 import { SITE } from '../config/site'
 import { fr } from '../content/fr'
 import { GREETING, waLink } from '../lib/links'
@@ -9,54 +9,47 @@ export default function Contact() {
   useSeo('contact')
   const c = fr.contact
   return (
-    <section className="relative overflow-x-clip px-5 pb-24 pt-36 sm:px-8 md:pt-44">
-      <div className="pointer-events-none absolute left-[-10%] top-20 h-[420px] w-[520px] rounded-full bg-violet/15 blur-[100px]" />
-      <div className="relative mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-[1fr_1.15fr]">
+    <div className="px-5 pb-24 pt-32 sm:px-9 md:pt-40">
+      <div className="mx-auto grid max-w-[1240px] gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
-          <h1 className="font-display text-[clamp(1.8rem,4.6vw,3.2rem)] leading-[1.15]">{c.title}</h1>
-          <p className="mt-6 max-w-md text-[17px] text-muted">{c.text}</p>
+          <h1 className="font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98]">{c.title}</h1>
+          <p className="mt-7 max-w-md text-[18px] leading-relaxed text-muted">{c.text}</p>
 
-          <a
-            href={waLink(GREETING)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 flex items-center gap-5 rounded-3xl bg-whatsapp p-6 text-whatsapp-ink transition hover:brightness-105"
-          >
-            <WhatsAppIcon width={40} height={40} />
-            <span>
-              <span className="block text-[14px] font-semibold opacity-80">{c.whatsappTitle}</span>
-              <span className="block font-display text-[clamp(1.1rem,2.4vw,1.5rem)]">{SITE.whatsappDisplay}</span>
-              <span className="mt-1 block text-[14px] font-semibold underline underline-offset-4">{c.whatsappCta}</span>
-            </span>
-          </a>
-
-          <dl className="mt-8 space-y-5">
-            <div className="flex items-start gap-4">
-              <MailIcon className="mt-0.5 text-cyan" />
-              <div>
-                <dt className="text-[13px] text-muted">{c.emailTitle}</dt>
-                <dd>
-                  <a href={`mailto:${SITE.email}`} className="text-text hover:underline">
-                    {SITE.email}
-                  </a>
-                </dd>
-              </div>
+          <dl className="mt-12 border-t border-ink">
+            <div className="border-b border-line py-5">
+              <dt className="text-[13px] text-muted">{c.whatsappTitle}</dt>
+              <dd className="mt-1">
+                <a
+                  href={waLink(GREETING)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold hover:text-blue"
+                >
+                  <WaDot />
+                  {SITE.whatsappDisplay}
+                </a>
+              </dd>
             </div>
-            <div className="flex items-start gap-4">
-              <PinIcon className="mt-0.5 text-cyan" />
-              <div>
-                <dt className="text-[13px] text-muted">{c.locationTitle}</dt>
-                <dd className="text-text">{fr.footer.location}</dd>
-              </div>
+            <div className="border-b border-line py-5">
+              <dt className="text-[13px] text-muted">{c.emailTitle}</dt>
+              <dd className="mt-1 text-[18px]">
+                <a href={`mailto:${SITE.email}`} className="underline decoration-1 underline-offset-4 hover:text-blue">
+                  {SITE.email}
+                </a>
+              </dd>
+            </div>
+            <div className="border-b border-line py-5">
+              <dt className="text-[13px] text-muted">{c.locationTitle}</dt>
+              <dd className="mt-1 text-[18px]">{fr.footer.location}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-3xl border border-line bg-surface/60 p-6 backdrop-blur sm:p-9">
-          <h2 className="mb-7 font-display text-xl">{c.form.title}</h2>
+        <div>
+          <h2 className="mb-8 text-[14px] text-muted">{c.form.title}</h2>
           <ContactForm />
         </div>
       </div>
-    </section>
+    </div>
   )
 }
