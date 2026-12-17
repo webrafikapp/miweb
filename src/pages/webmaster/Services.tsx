@@ -1,19 +1,18 @@
-import { H2, Section } from '../../components/ui/Section'
+import { SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 
 export function Services() {
   const t = fr.webmaster.services
   return (
-    <Section labelledBy="services-title" className="!pt-8">
-      <H2 id="services-title">{t.title}</H2>
-      <dl className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+    <SectionRow label={t.title}>
+      <dl className="grid gap-x-12 sm:grid-cols-2">
         {t.items.map((i) => (
-          <div key={i.title} className="border-t border-line py-6">
-            <dt className="font-semibold text-text">{i.title}</dt>
-            <dd className="mt-2 text-[15px] text-muted">{i.text}</dd>
+          <div key={i.title} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-5 first:border-t sm:[&:nth-child(2)]:border-t">
+            <dt className="font-display text-[18px] font-extrabold">{i.title}</dt>
+            <dd className="text-[15px] leading-relaxed text-muted">{i.text}</dd>
           </div>
         ))}
       </dl>
-    </Section>
+    </SectionRow>
   )
 }

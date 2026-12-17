@@ -18,11 +18,11 @@ export function Accordion({ items }: { items: { q: string; a: ReactNode }[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`${id}-p${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-6 py-6 text-left text-[17px] font-semibold text-text transition-colors hover:text-white"
+                className="flex w-full items-center justify-between gap-6 py-6 text-left text-[18px] font-semibold text-ink transition-colors hover:text-blue"
               >
                 {item.q}
                 <PlusIcon
-                  className={`shrink-0 text-violet transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                  className={`shrink-0 text-blue transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
                 />
               </button>
             </h3>
@@ -38,7 +38,7 @@ export function Accordion({ items }: { items: { q: string; a: ReactNode }[] }) {
                   transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-[46rem] pb-6 text-muted">{item.a}</p>
+                  <p className="max-w-[46rem] pb-6 text-[16px] leading-relaxed text-muted">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

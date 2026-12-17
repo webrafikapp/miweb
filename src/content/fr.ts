@@ -142,11 +142,13 @@ export const fr = {
       ],
     },
     examples: {
+      label: 'Exemples',
       title: 'Exemples de réalisations possibles',
       text: 'Survolez ou touchez une fenêtre pour faire défiler le site.',
       disclaimer: 'Projets fictifs, créés pour illustrer ce que je peux réaliser.',
     },
     calculator: {
+      label: 'Votre devis',
       title: 'Calculez votre devis',
       text: "Choisissez vos options : le prix s'affiche en direct, en dirhams.",
       groups: { type: 'Type de site', pages: 'Nombre de pages', design: 'Design', seo: 'Référencement (SEO)', extras: 'Options' },

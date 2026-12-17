@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { BrowserFrame } from '../../components/mockups/BrowserFrame'
-import { H2, Section } from '../../components/ui/Section'
+import { H2, SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 import { AtlasBoutique } from './mockups/AtlasBoutique'
 import { DarNour } from './mockups/DarNour'
@@ -16,28 +16,27 @@ export function Examples() {
   const t = fr.webmaster.examples
   const reduce = useReducedMotion()
   return (
-    <Section labelledBy="examples-title">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <H2 id="examples-title">{t.title}</H2>
-        <p className="text-[14px] text-muted">{t.text}</p>
-      </div>
-      <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+    <SectionRow label={t.label} labelledBy="examples-title">
+      <H2 id="examples-title">{t.title}</H2>
+      <p className="mt-4 text-[16px] text-muted">{t.text}</p>
+      <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
         {sites.map((s, i) => (
           <motion.div
             key={s.url}
-            initial={reduce ? false : { opacity: 0, y: 60, rotateX: 18 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            initial={reduce ? false : { opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.9, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
-            style={{ transformPerspective: 1000 }}
-            className={`min-w-0 ${i === 1 ? 'md:mt-10' : ''}`}
+            transition={{ duration: 0.7, delay: i * 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+            className="min-w-0"
           >
-            <BrowserFrame url={s.url} label={`Exemple : ${s.label}`}>{s.el}</BrowserFrame>
-            <p className="mt-3 text-[14px] text-muted">{s.label}</p>
+            <BrowserFrame url={s.url} label={`Exemple : ${s.label}`}>
+              {s.el}
+            </BrowserFrame>
+            <p className="mt-3 text-[15px]">{s.label}</p>
           </motion.div>
         ))}
       </div>
-      <p className="mt-8 text-[13px] text-muted/80">{t.disclaimer}</p>
-    </Section>
+      <p className="mt-8 text-[14px] text-muted">{t.disclaimer}</p>
+    </SectionRow>
   )
 }

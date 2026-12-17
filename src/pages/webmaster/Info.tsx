@@ -1,71 +1,55 @@
-import { CheckIcon } from '../../components/icons'
-import { H2, Section } from '../../components/ui/Section'
+import { SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 
 export function Info() {
   const w = fr.webmaster
   return (
-    <Section labelledBy="included-title">
-      <div className="grid gap-16 lg:grid-cols-2">
-        <div>
-          <H2 id="included-title">{w.included.title}</H2>
-          <ul className="mt-8 space-y-4">
-            {w.included.items.map((i) => (
-              <li key={i} className="flex gap-3 text-[16px]">
-                <CheckIcon width={20} height={20} className="mt-0.5 shrink-0 text-cyan" />
-                {i}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[14px] text-muted">{w.included.other}</p>
-        </div>
+    <>
+      <SectionRow label={w.included.title}>
+        <ul className="grid gap-x-12 sm:grid-cols-2">
+          {w.included.items.map((i) => (
+            <li key={i} className="border-b border-line py-4 text-[17px]">
+              {i}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-2xl text-[15px] text-muted">{w.included.other}</p>
+      </SectionRow>
 
-        <div>
-          <H2>{w.payment.title}</H2>
-          <div className="mt-8 flex overflow-hidden rounded-2xl border border-line">
-            {w.payment.steps.map((s, i) => (
-              <div
-                key={s.title}
-                className="border-line p-4 sm:p-5 [&:not(:last-child)]:border-r"
-                style={{ flex: i === 1 ? 4 : 3 }}
-              >
-                <p className="font-display text-xl text-text">{s.pct}</p>
-                <p className="mt-2 text-[14px] font-semibold">{s.title}</p>
-                <p className="mt-1 text-[13px] text-muted">{s.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[14px] text-muted">{w.payment.discount}</p>
+      <SectionRow label={w.payment.title}>
+        <div className="grid gap-8 sm:grid-cols-3">
+          {w.payment.steps.map((s) => (
+            <div key={s.title}>
+              <p className="font-display text-[52px] font-extrabold leading-none text-blue">{s.pct}</p>
+              <p className="mt-3 font-semibold">{s.title}</p>
+              <p className="mt-1 text-[15px] text-muted">{s.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-[16px]">{w.payment.discount}</p>
+      </SectionRow>
 
-          <h3 className="mt-12 font-semibold text-text">{w.delays.title}</h3>
-          <dl className="mt-4 divide-y divide-line border-y border-line">
-            {w.delays.items.map((d) => (
-              <div key={d.label} className="flex justify-between gap-4 py-3 text-[15px]">
-                <dt className="text-muted">{d.label}</dt>
-                <dd className="text-right text-text">{d.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
+      <SectionRow label={w.delays.title}>
+        <dl className="max-w-2xl divide-y divide-line border-y border-line">
+          {w.delays.items.map((d) => (
+            <div key={d.label} className="flex justify-between gap-4 py-4 text-[17px]">
+              <dt className="text-muted">{d.label}</dt>
+              <dd className="text-right font-semibold">{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </SectionRow>
 
-      <div className="mt-20 grid gap-16 lg:grid-cols-2">
-        <div>
-          <H2>{w.after.title}</H2>
-          <p className="mt-6 max-w-xl text-muted">{w.after.text}</p>
-        </div>
-        <div>
-          <H2>{w.tech.title}</H2>
-          <p className="mt-6 text-muted">{w.tech.text}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {w.tech.items.map((t) => (
-              <li key={t} className="rounded-lg border border-line px-3.5 py-2 text-[14px] text-text">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </Section>
+      <SectionRow label={w.after.title}>
+        <p className="max-w-2xl text-[18px] leading-relaxed">{w.after.text}</p>
+      </SectionRow>
+
+      <SectionRow label={w.tech.title}>
+        <p className="text-[16px] text-muted">{w.tech.text}</p>
+        <p className="mt-5 font-display text-[clamp(1.4rem,2.6vw,2rem)] font-extrabold leading-snug">
+          {w.tech.items.join(', ')}.
+        </p>
+      </SectionRow>
+    </>
   )
 }
