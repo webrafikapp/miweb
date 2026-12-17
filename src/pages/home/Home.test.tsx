@@ -1,0 +1,39 @@
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { expect, test } from 'vitest'
+import App from '../../App'
+
+function renderHome() {
+  return render(
+    <MemoryRouter initialEntries={['/']}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
+test('hero title and the two main calls to action', () => {
+  renderHome()
+  expect(screen.getByRole('heading', { level: 1, name: "Du site vitrine à l'application de gestion." })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Créer mon site web' })).toHaveAttribute('href', '/webmaster')
+  expect(screen.getByRole('link', { name: 'Créer mon application' })).toHaveAttribute('href', '/applications')
+})
+
+test('shows the founder photo', () => {
+  renderHome()
+  expect(screen.getByAltText('Rafik, fondateur de GoWebs')).toBeInTheDocument()
+})
+
+test('process is a 3-step ordered list', () => {
+  renderHome()
+  const list = screen.getByRole('list', { name: 'Comment ça marche' })
+  expect(list.tagName).toBe('OL')
+  expect(within(list).getAllByRole('listitem')).toHaveLength(3)
+})
+
+test('no forbidden claims on the page', () => {
+  renderHome()
+  const text = document.body.textContent ?? ''
+  for (const bad of ['Rafik Web Design', '50 projets', 'équipe', 'chef de projet']) {
+    expect(text).not.toContain(bad)
+  }
+})

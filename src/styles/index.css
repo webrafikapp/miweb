@@ -76,3 +76,25 @@
 @media (prefers-reduced-motion: reduce) {
   .logo-orbit { animation: none; }
 }
+
+/* Hero title letter reveal */
+.split-ch {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(40%);
+  animation: split-in 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes split-in {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.fade-late {
+  opacity: 0;
+  animation: fade-late 0.9s 1.1s forwards;
+}
+@keyframes fade-late {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-ch, .fade-late { opacity: 1; filter: none; transform: none; animation: none; }
+}

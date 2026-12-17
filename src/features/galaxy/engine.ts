@@ -129,10 +129,10 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     mobile = w < 768
-    group.position.x = mobile ? 0 : 2.3
-    group.position.y = mobile ? 0.6 : 0
+    group.position.x = mobile ? 0 : 2.75
+    group.position.y = mobile ? 1.7 : 0
     group.scale.setScalar(mobile ? 0.62 : 1)
-    u.uAlpha.value = mobile ? 0.6 : 1
+    u.uAlpha.value = mobile ? 0.5 : 1
     if (!quality.animate) renderStatic()
   }
   const ro = new ResizeObserver(resize)
@@ -153,13 +153,13 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   let py = 0
   function frame(now: number) {
     raf = requestAnimationFrame(frame)
-    const dt = Math.min((now - last) / 1000, 0.05)
+    const elapsed = Math.min((now - last) / 1000, 0.5)
     last = now
     if (paused) return
     const t = now / 1000
     u.uTime.value = t
-    u.uProg.value = Math.min(u.uProg.value + dt / MORPH, 1)
-    hold += dt
+    u.uProg.value = Math.min(u.uProg.value + elapsed / MORPH, 1)
+    hold += elapsed
     if (hold > HOLD) {
       hold = 0
       index = (index + 1) % SEQUENCE.length
