@@ -1,12 +1,12 @@
 @import "tailwindcss";
-@import "@fontsource/michroma/400.css";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/inter/wght.css";
 
 /* Fallbacks sized like the real fonts, so nothing jumps when they load. */
 @font-face {
-  font-family: "Michroma Fallback";
+  font-family: "Archivo Fallback";
   src: local("Arial");
-  size-adjust: 139.1%;
+  size-adjust: 96.1%;
 }
 @font-face {
   font-family: "Inter Fallback";
@@ -15,31 +15,28 @@
 }
 
 @theme {
-  --color-night: #04060f;
-  --color-surface: #0a1024;
-  --color-surface-2: #0f1733;
-  --color-line: rgb(160 180 255 / 0.18);
-  --color-text: #e8ecff;
-  --color-muted: #9fb0d9;
-  --color-cyan: #22d3ee;
-  --color-violet: #8b5cf6;
-  --color-pink: #f0abfc;
+  --color-paper: #ffffff;
+  --color-ink: #0b0b0c;
+  --color-muted: #55575e;
+  --color-line: #e6e6e8;
+  --color-blue: #2340e8;
+  --color-blue-dark: #1a31b8;
+  --color-error: #b42318;
   --color-whatsapp: #25d366;
-  --color-whatsapp-ink: #04210f;
 
-  --font-display: "Michroma", "Michroma Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background: var(--color-night);
-    color-scheme: dark;
+    background: var(--color-paper);
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-night);
-    color: var(--color-text);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -48,28 +45,21 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
+  .font-display {
+    font-variation-settings: "wdth" 108;
+    letter-spacing: -0.03em;
+  }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-blue);
     outline-offset: 3px;
     border-radius: 6px;
   }
   ::selection {
-    background: rgb(139 92 246 / 0.45);
+    background: rgb(35 64 232 / 0.18);
   }
-}
-
-@utility text-gradient {
-  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gradient-brand {
-  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
 }
 
 @media (prefers-reduced-motion: reduce) {

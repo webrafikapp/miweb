@@ -12,7 +12,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={fr.floatingWhatsapp}
-      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-ink shadow-[0_10px_30px_-6px_rgba(37,211,102,.55)] transition hover:scale-105"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_18px_-6px_rgba(0,0,0,.35)] transition-transform hover:scale-105"
     >
       <WhatsAppIcon width={28} height={28} />
     </a>

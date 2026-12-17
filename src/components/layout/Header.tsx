@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { fr } from '../../content/fr'
 import { GREETING, waLink } from '../../lib/links'
 import { Logo } from '../Logo'
-import { CloseIcon, MenuIcon, WhatsAppIcon } from '../icons'
+import { CloseIcon, MenuIcon } from '../icons'
+import { WaDot } from '../ui/Button'
 
 export const NAV_ITEMS = [
   { to: '/', label: fr.nav.home },
@@ -60,46 +61,39 @@ export function Header() {
     }
   }, [open])
 
-  const solid = scrolled || open
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        solid ? 'border-b border-line bg-night/80 backdrop-blur-xl' : 'border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md transition-[border-color] duration-300 ${
+        scrolled || open ? 'border-b border-line' : 'border-b border-transparent'
       }`}
     >
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
       >
         {fr.nav.skip}
       </a>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8 md:h-[72px]">
-        <Link to="/" aria-label="GoWebs, accueil" className="rounded-lg">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-9 md:h-[76px]">
+        <Link to="/" aria-label="GoWebs, accueil">
           <Logo />
         </Link>
 
         <nav aria-label={fr.nav.label} className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `relative rounded-lg px-3.5 py-2 text-[14px] transition-colors ${
-                      isActive ? 'text-text' : 'text-muted hover:text-text'
+                    `text-[15px] transition-colors ${
+                      isActive
+                        ? 'text-ink underline decoration-blue decoration-2 underline-offset-[8px]'
+                        : 'text-muted hover:text-ink'
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      {item.label}
-                      {isActive && (
-                        <span className="absolute inset-x-3.5 -bottom-0.5 h-px bg-gradient-to-r from-cyan to-violet" />
-                      )}
-                    </>
-                  )}
+                  {item.label}
                 </NavLink>
               </li>
             ))}
@@ -111,9 +105,9 @@ export function Header() {
             href={waLink(GREETING)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-[13px] font-semibold text-whatsapp-ink transition hover:brightness-105 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#26272b] sm:inline-flex"
           >
-            <WhatsAppIcon width={16} height={16} />
+            <WaDot />
             {fr.nav.whatsapp}
           </a>
           <button
@@ -123,7 +117,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-text md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-ink md:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -134,7 +128,7 @@ export function Header() {
         <div
           id="menu-mobile"
           ref={panelRef}
-          className="fixed inset-0 top-16 z-40 flex flex-col bg-night/95 px-6 pb-10 pt-6 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 top-16 z-40 flex flex-col bg-paper px-6 pb-10 pt-4 md:hidden"
         >
           <nav aria-label="Navigation mobile">
             <ul className="flex flex-col">
@@ -144,7 +138,7 @@ export function Header() {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `block py-5 font-display text-xl ${isActive ? 'text-text' : 'text-muted'}`
+                      `block py-5 font-display text-[28px] font-extrabold ${isActive ? 'text-blue' : 'text-ink'}`
                     }
                   >
                     {item.label}
@@ -157,9 +151,9 @@ export function Header() {
             href={waLink(GREETING)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp py-4 font-semibold text-whatsapp-ink"
+            className="mt-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-ink py-4 font-semibold text-white"
           >
-            <WhatsAppIcon width={20} height={20} />
+            <WaDot />
             {fr.nav.whatsapp}
           </a>
         </div>

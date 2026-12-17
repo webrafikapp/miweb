@@ -1,19 +1,20 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { WhatsAppIcon } from '../icons'
 import { waLink } from '../../lib/links'
 
-type Variant = 'primary' | 'ghost' | 'whatsapp'
+type Variant = 'primary' | 'link' | 'whatsapp'
 
 const styles: Record<Variant, string> = {
   primary:
-    'bg-gradient-brand text-white shadow-[0_8px_30px_-8px_rgba(139,92,246,.6)] hover:shadow-[0_10px_40px_-6px_rgba(139,92,246,.75)]',
-  ghost: 'border border-line bg-night/40 text-text backdrop-blur hover:border-violet/60 hover:bg-surface',
-  whatsapp: 'bg-whatsapp text-whatsapp-ink hover:brightness-105',
+    'min-h-11 rounded-[4px] bg-blue px-5 py-3 text-white transition-colors duration-200 hover:bg-blue-dark',
+  link: 'min-h-11 py-3 text-ink underline decoration-2 underline-offset-[7px] decoration-ink transition-colors hover:decoration-blue',
+  whatsapp:
+    'min-h-11 rounded-full bg-ink px-5 py-3 text-white transition-colors duration-200 hover:bg-[#26272b]',
 }
 
-const baseCls =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-[box-shadow,background-color,border-color,filter] duration-200'
+const base = 'inline-flex items-center justify-center gap-2.5 text-[15px] font-semibold'
+
+export const buttonClasses = (variant: Variant = 'primary') => `${base} ${styles[variant]}`
 
 interface Common {
   variant?: Variant
@@ -23,7 +24,7 @@ interface Common {
 
 export function ButtonLink({ to, variant = 'primary', className = '', children }: Common & { to: string }) {
   return (
-    <Link to={to} className={`${baseCls} ${styles[variant]} ${className}`}>
+    <Link to={to} className={`${buttonClasses(variant)} ${className}`}>
       {children}
     </Link>
   )
@@ -39,12 +40,17 @@ export function ButtonA({
   return (
     <a
       href={href}
-      className={`${baseCls} ${styles[variant]} ${className}`}
+      className={`${buttonClasses(variant)} ${className}`}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {children}
     </a>
   )
+}
+
+/** Small green dot that marks every WhatsApp action. */
+export function WaDot() {
+  return <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-whatsapp" />
 }
 
 export function WhatsAppButton({
@@ -58,10 +64,8 @@ export function WhatsAppButton({
 }) {
   return (
     <ButtonA href={waLink(message)} variant="whatsapp" className={className}>
-      <WhatsAppIcon width={20} height={20} />
+      <WaDot />
       {label}
     </ButtonA>
   )
 }
-
-export const buttonClasses = (variant: Variant = 'primary') => `${baseCls} ${styles[variant]}`

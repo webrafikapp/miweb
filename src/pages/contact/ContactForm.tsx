@@ -122,7 +122,7 @@ export function ContactForm() {
           <WhatsAppIcon width={20} height={20} />
           {t.sendWhatsapp}
         </button>
-        <button type="button" onClick={() => send('email')} className={buttonClasses('ghost')}>
+        <button type="button" onClick={() => send('email')} className={buttonClasses('link')}>
           <MailIcon width={18} height={18} />
           {t.sendEmail}
         </button>

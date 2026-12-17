@@ -17,7 +17,7 @@ export function RGym() {
           <p className="mt-5 text-muted">{t.text}</p>
           <p className="mt-6 font-semibold text-text">{t.license}</p>
           <p className="mt-1 text-[14px] text-muted">{t.tech}</p>
-          <ButtonA href={mailtoLink(t.mailSubject, t.mailBody)} external={false} variant="ghost" className="mt-8">
+          <ButtonA href={mailtoLink(t.mailSubject, t.mailBody)} external={false} variant="link" className="mt-8">
             <MailIcon width={18} height={18} />
             {t.cta}
           </ButtonA>

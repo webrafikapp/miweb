@@ -26,7 +26,7 @@ export function Hero() {
                 <ButtonLink to="/webmaster">{t.ctaWeb}</ButtonLink>
               </Magnetic>
               <Magnetic>
-                <ButtonLink to="/applications" variant="ghost">
+                <ButtonLink to="/applications" variant="link">
                   {t.ctaApp}
                 </ButtonLink>
               </Magnetic>
