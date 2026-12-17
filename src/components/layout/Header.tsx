@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { SITE } from '../../config/site'
 import { Link, NavLink, useLocation } from 'react-router'
 import { fr } from '../../content/fr'
 import { GREETING, waLink } from '../../lib/links'
@@ -19,6 +22,7 @@ export function Header() {
   const { pathname } = useLocation()
   const panelRef = useRef<HTMLDivElement>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -62,83 +66,36 @@ export function Header() {
   }, [open])
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md transition-[border-color] duration-300 ${
-        scrolled || open ? 'border-b border-line' : 'border-b border-transparent'
-      }`}
-    >
-      <a
-        href="#contenu"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[border-color,background-color] duration-300 ${
+          open ? 'border-b border-line bg-paper' : scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-md' : 'border-b border-transparent bg-paper/90 backdrop-blur-md'
+        }`}
       >
-        {fr.nav.skip}
-      </a>
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-9 md:h-[76px]">
-        <Link to="/" aria-label="GoWebs, accueil">
-          <Logo />
-        </Link>
-
-        <nav aria-label={fr.nav.label} className="hidden md:block">
-          <ul className="flex items-center gap-8">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `text-[15px] transition-colors ${
-                      isActive
-                        ? 'text-ink underline decoration-blue decoration-2 underline-offset-[8px]'
-                        : 'text-muted hover:text-ink'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={waLink(GREETING)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#26272b] sm:inline-flex"
-          >
-            <WaDot />
-            {fr.nav.whatsapp}
-          </a>
-          <button
-            ref={btnRef}
-            type="button"
-            aria-label={fr.nav.menu}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-11 w-11 items-center justify-center text-ink md:hidden"
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div
-          id="menu-mobile"
-          ref={panelRef}
-          className="fixed inset-0 top-16 z-40 flex flex-col bg-paper px-6 pb-10 pt-4 md:hidden"
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
         >
-          <nav aria-label="Navigation mobile">
-            <ul className="flex flex-col">
+          {fr.nav.skip}
+        </a>
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-9 md:h-[76px]">
+          <Link to="/" aria-label="GoWebs, accueil">
+            <Logo />
+          </Link>
+
+          <nav aria-label={fr.nav.label} className="hidden md:block">
+            <ul className="flex items-center gap-8">
               {NAV_ITEMS.map((item) => (
-                <li key={item.to} className="border-b border-line">
+                <li key={item.to}>
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `block py-5 font-display text-[28px] font-extrabold ${isActive ? 'text-blue' : 'text-ink'}`
+                      `text-[15px] transition-colors ${
+                        isActive
+                          ? 'text-ink underline decoration-blue decoration-2 underline-offset-[8px]'
+                          : 'text-muted hover:text-ink'
+                      }`
                     }
                   >
                     {item.label}
@@ -147,17 +104,90 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <a
-            href={waLink(GREETING)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-ink py-4 font-semibold text-white"
-          >
-            <WaDot />
-            {fr.nav.whatsapp}
-          </a>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={waLink(GREETING)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#26272b] sm:inline-flex"
+            >
+              <WaDot />
+              {fr.nav.whatsapp}
+            </a>
+            <button
+              ref={btnRef}
+              type="button"
+              aria-label={fr.nav.menu}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              onClick={() => setOpen((o) => !o)}
+              className="-mr-2 inline-flex h-12 w-12 items-center justify-center text-ink md:hidden"
+            >
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
+      </header>
+
+      {/* Rendered in <body>, not inside the header: the header's backdrop blur would otherwise
+          become the containing block of this fixed panel and trap it in 64px. */}
+      {createPortal(
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              id="menu-mobile"
+              ref={panelRef}
+              initial={reduce ? false : { opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.2, 0.8, 0.2, 1] } }}
+              exit={reduce ? undefined : { opacity: 0, y: -8, transition: { duration: 0.14 } }}
+              className="fixed inset-0 z-[45] flex flex-col overflow-y-auto bg-paper px-5 pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-9 md:hidden"
+            >
+              <nav aria-label="Navigation mobile">
+                <ul className="flex flex-col">
+                  {NAV_ITEMS.map((item) => (
+                    <li key={item.to} className="border-b border-line">
+                      <NavLink
+                        to={item.to}
+                        end={item.to === '/'}
+                        className={({ isActive }) =>
+                          `flex min-h-16 items-center justify-between py-4 font-display text-[30px] font-extrabold leading-none ${
+                            isActive ? 'text-blue' : 'text-ink'
+                          }`
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            {item.label}
+                            {isActive && <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-blue" />}
+                          </>
+                        )}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="mt-auto pt-10">
+                <p className="text-[14px] text-muted">{fr.footer.location}</p>
+                <a href={`mailto:${SITE.email}`} className="mt-1 block text-[16px] text-ink underline underline-offset-4">
+                  {SITE.email}
+                </a>
+                <a
+                  href={waLink(GREETING)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ink text-[16px] font-semibold text-white"
+                >
+                  <WaDot />
+                  {fr.nav.whatsapp} {SITE.whatsappDisplay}
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
       )}
-    </header>
+    </>
   )
 }

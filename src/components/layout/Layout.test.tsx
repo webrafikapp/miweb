@@ -81,3 +81,11 @@ test('normal pages are indexable', async () => {
   await waitFor(() => expect(document.title).toBe(fr.seo.contact.title))
   expect(document.querySelector('meta[name="robots"]')).toBeNull()
 })
+
+test('mobile menu panel lives outside the blurred header so it can cover the whole screen', () => {
+  renderAt('/')
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+  const panel = document.getElementById('menu-mobile')
+  expect(panel).not.toBeNull()
+  expect(panel!.closest('header')).toBeNull()
+})
