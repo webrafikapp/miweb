@@ -189,3 +189,27 @@ Todos los textos visibles en `src/content/fr.ts` (objeto tipado por página), pa
 - Ajuste fino de partículas, bloom y tamaños según las pruebas en móvil.
 - Iconos SVG propios.
 - Elegir el título del hero entre las dos opciones del §8.
+
+---
+
+## 14. Rediseño v2 «Encre» (17/12/2026) — sustituye §5 y partes de §6–§8
+
+**Por qué:** el usuario vio la web terminada y dijo que «se ve hecha con IA». Señaló cuatro causas: los colores y brillos (azul noche, degradado cian-violeta, manchas de luz), la estructura repetida (título, párrafo gris, tarjeta redondeada, lista ✓ y CTA centrado con brillo), los textos genéricos y la tipografía Michroma.
+
+**Se conserva (con el estilo nuevo):** la galaxia de partículas y su secuencia de formas, la foto con el bloque en primera persona, la calculadora y las ventanas animadas de apps. La lógica, las rutas, el SEO y los tests siguen igual.
+
+**Identidad visual nueva (maqueta aprobada: `.superpowers/brainstorm/1828-1797544982/content/direcciones-v5.html`, opción A):**
+- Colores: fondo blanco `#FFFFFF`, tinta `#0B0B0C`, texto secundario `#55575E`, líneas `#E6E6E8`, un único acento **azul Majorelle `#2340E8`**. WhatsApp sigue en verde `#25D366`, pero solo como punto o icono. Sin degradados, sin brillos, sin sombras grandes.
+- Tipografía: títulos en **Archivo** (800, ancho ~108, interletraje cerrado); texto en Inter. Se elimina Michroma, también en el logo, que pasa a «GoWebs» en Archivo con la órbita en tinta y el punto en azul.
+- Botones: principal azul liso con esquinas de 4 px; secundario como enlace subrayado; WhatsApp como píldora negra con un punto verde.
+- Maquetación editorial: mucho espacio en blanco, líneas finas entre secciones y una etiqueta pequeña al margen izquierdo en minúsculas (« Qui suis-je », « Votre devis »…) en vez de títulos con brillo. Cada sección con su propia forma. Las opciones de la calculadora pasan a ser palabras subrayadas en lugar de tarjetas, y el precio va grande en azul.
+- Galaxia: puntos de tinta negra y azul sobre blanco, sin bloom. **Sin interacción con el ratón** (petición del usuario): solo gira y cambia de forma.
+- Mockups de apps: las ventanas pueden seguir oscuras por dentro (son pantallas de software), pero el marco y el entorno pasan a ser claros.
+
+**Textos: voz real del usuario (datos dados por él, no inventar más):**
+- Más de 10 años creando sitios web y aplicaciones.
+- R-GYM ya funciona en varias salas de sport (sin cifra ni nombres).
+- Habla con sus clientes en français, darija y español.
+- Ha trabajado para commerces et entreprises locales (sin nombres).
+- Su frase: « L'image de votre entreprise, c'est ce qui compte. »
+- Primera persona, frases cortas y concretas, sin palabras de marketing.
