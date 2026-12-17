@@ -25,7 +25,7 @@ for (const p of pages) {
 
 test('calculator: choosing e-commerce shows 8 000 MAD', async ({ page }) => {
   await page.goto('/webmaster')
-  await page.locator('label', { hasText: 'Vendre en ligne' }).click()
+  await page.locator('label', { hasText: 'E-commerce' }).click()
   await expect(page.getByTestId('devis-amount')).toHaveText(/8\s000\sMAD/)
 })
 
