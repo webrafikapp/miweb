@@ -1,7 +1,4 @@
 import * as THREE from 'three'
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { FRAGMENT, VERTEX } from './shaders'
 import type { Quality } from './quality'
 import type { ShapeName } from './shapes'
@@ -14,7 +11,6 @@ const MORPH = 1.9 // seconds per transition
 export interface GalaxyOptions {
   quality: Quality
   shapes: Record<ShapeName, Float32Array>
-  interactionTarget?: HTMLElement
   onShape?: (name: ShapeName) => void
 }
 
@@ -24,14 +20,13 @@ export interface GalaxyHandle {
 }
 
 export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): GalaxyHandle {
-  const { quality } = opts
+  const { quality, shapes } = opts
   const N = quality.count
-  const { shapes } = opts
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality.pixelRatio))
+  renderer.setClearColor(0xffffff, 1)
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x04060f)
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
   camera.position.z = 10
 
@@ -48,14 +43,11 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   const u = {
     uProg: { value: 1 },
     uTime: { value: 0 },
-    uMouse: { value: new THREE.Vector3(99, 99, 0) },
-    uMS: { value: 0 },
-    uSize: { value: quality.bloom ? 24 : 30 },
+    uSize: { value: 20 },
     uPR: { value: renderer.getPixelRatio() },
-    uAlpha: { value: 1 },
-    uC1: { value: new THREE.Color(0x22d3ee) },
-    uC2: { value: new THREE.Color(0x8b5cf6) },
-    uC3: { value: new THREE.Color(0xf0abfc) },
+    uC1: { value: new THREE.Color(0x0b0b0c) },
+    uC2: { value: new THREE.Color(0x2340e8) },
+    uC3: { value: new THREE.Color(0x8a9bff) },
   }
   const material = new THREE.ShaderMaterial({
     uniforms: u,
@@ -63,22 +55,14 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     fragmentShader: FRAGMENT,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
   })
   const points = new THREE.Points(geo, material)
   points.frustumCulled = false
   const group = new THREE.Group()
   group.add(points)
   scene.add(group)
-
-  // Bloom (glow) only on capable devices; light mode renders directly.
-  const composer = quality.bloom ? new EffectComposer(renderer) : null
-  const bloom = quality.bloom ? new UnrealBloomPass(new THREE.Vector2(256, 256), quality.bloom, 0.55, 0.08) : null
-  if (composer && bloom) {
-    composer.addPass(new RenderPass(scene, camera))
-    composer.addPass(bloom)
-  }
-  const draw = (): void => (composer ? composer.render() : renderer.render(scene, camera))
+  const draw = () => renderer.render(scene, camera)
 
   // --- morphing ---
   let index = 0
@@ -105,45 +89,18 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     opts.onShape?.(name)
   }
 
-  // --- pointer ---
-  const target = opts.interactionTarget ?? canvas
-  const mouse = new THREE.Vector2()
-  const ray = new THREE.Raycaster()
-  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)
-  const hit = new THREE.Vector3()
-  let inside = false
-  const onMove = (e: PointerEvent) => {
-    const b = canvas.getBoundingClientRect()
-    mouse.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1)
-    inside = true
-  }
-  const onLeave = () => {
-    inside = false
-  }
-  target.addEventListener('pointermove', onMove, { passive: true })
-  target.addEventListener('pointerdown', onMove, { passive: true })
-  target.addEventListener('pointerleave', onLeave)
-  const onUp = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') onLeave()
-  }
-  target.addEventListener('pointerup', onUp)
-  target.addEventListener('pointercancel', onLeave)
-
   // --- sizing ---
-  let mobile = false
   function resize() {
     const w = canvas.clientWidth
     const h = canvas.clientHeight
     if (!w || !h) return
     renderer.setSize(w, h, false)
-    composer?.setSize(w, h)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    mobile = w < 768
+    const mobile = w < 768
     group.position.x = mobile ? 0 : 2.75
     group.position.y = mobile ? 1.7 : 0
     group.scale.setScalar(mobile ? 0.62 : 1)
-    u.uAlpha.value = (mobile ? 0.75 : 1) * (quality.bloom ? 1 : 1.9)
     if (!quality.animate) renderStatic()
   }
   const ro = new ResizeObserver(resize)
@@ -160,8 +117,6 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
   let paused = false
   let last = performance.now()
   let hold = 0
-  let px = 0
-  let py = 0
   function frame(now: number) {
     raf = requestAnimationFrame(frame)
     const elapsed = Math.min((now - last) / 1000, 0.5)
@@ -176,21 +131,11 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
       index = (index + 1) % SEQUENCE.length
       setShape(SEQUENCE[index])
     }
-    u.uMS.value = easeToward(u.uMS.value, inside ? 1 : 0, 3.7, elapsed)
-    if (inside) {
-      ray.setFromCamera(mouse, camera)
-      if (ray.ray.intersectPlane(plane, hit)) {
-        group.worldToLocal(hit)
-        u.uMouse.value.copy(hit)
-      }
-    }
-    px = easeToward(px, inside ? mouse.x : 0, 2.45, elapsed)
-    py = easeToward(py, inside ? mouse.y : 0, 2.45, elapsed)
     const gal = current === 'galaxy'
-    group.rotation.x = easeToward(group.rotation.x, (gal ? 0.95 : 0) - py * 0.3, 2.45, elapsed)
+    group.rotation.x = easeToward(group.rotation.x, gal ? 0.95 : 0, 2.45, elapsed)
     group.rotation.y = gal
       ? group.rotation.y + elapsed * 0.18
-      : easeToward(group.rotation.y, Math.sin(t * 0.5) * 0.2 + px * 0.4, 3.1, elapsed)
+      : easeToward(group.rotation.y, Math.sin(t * 0.5) * 0.2, 3.1, elapsed)
     draw()
   }
 
@@ -206,15 +151,8 @@ export function createGalaxy(canvas: HTMLCanvasElement, opts: GalaxyOptions): Ga
     dispose() {
       cancelAnimationFrame(raf)
       ro.disconnect()
-      target.removeEventListener('pointermove', onMove)
-      target.removeEventListener('pointerdown', onMove)
-      target.removeEventListener('pointerleave', onLeave)
-      target.removeEventListener('pointercancel', onLeave)
-      target.removeEventListener('pointerup', onUp)
       geo.dispose()
       material.dispose()
-      bloom?.dispose()
-      composer?.dispose()
       renderer.dispose()
       renderer.forceContextLoss()
     },

@@ -1,9 +1,10 @@
+// Ink dots on paper: normal alpha blending, no glow, no pointer interaction.
 export const VERTEX = /* glsl */ `
 attribute vec3 aA;
 attribute vec3 aB;
 attribute vec4 aR;
-uniform float uProg, uTime, uMS, uSize, uPR, uAlpha;
-uniform vec3 uMouse, uC1, uC2, uC3;
+uniform float uProg, uTime, uSize, uPR;
+uniform vec3 uC1, uC2, uC3;
 varying vec3 vC;
 varying float vA;
 
@@ -21,20 +22,13 @@ void main() {
   vec3 pos = mix(aA, aB, p);
   float b = sin(p * 3.14159);
   pos += sw(pos * .5 + aR.yzw * 4., uTime * .6) * b * (.45 + aR.y * 1.1);
-  pos += sw(pos * 1.3 + aR.xyz * 6., uTime * .5) * .012;
-  vec3 dm = pos - uMouse;
-  float dl = length(dm.xy);
-  float f = uMS * exp(-dl * dl * 1.5);
-  vec2 n = dm.xy / max(dl, .001);
-  pos.xy += n * f * .9;
-  pos.z += f * 1.3;
+  pos += sw(pos * 1.3 + aR.xyz * 6., uTime * .5) * .01;
   vec4 mv = modelViewMatrix * vec4(pos, 1.);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = uSize * uPR * (.45 + aR.z) * (1. + f * .8) / -mv.z;
-  float h = clamp((pos.x + 3.8) / 7.6 + (aR.w - .5) * .35, 0., 1.);
-  vC = mix(uC1, uC2, h);
-  vC = mix(vC, uC3, clamp(step(.94, aR.y) + f * .7, 0., 1.));
-  vA = (.3 + .7 * aR.z) * (1. + b * .6) * .55 * uAlpha;
+  gl_PointSize = uSize * uPR * (.55 + aR.z * .8) / -mv.z;
+  // mostly ink, about a third Majorelle blue, a few light-blue specks
+  vC = aR.w < .66 ? uC1 : (aR.w < .95 ? uC2 : uC3);
+  vA = .55 + .45 * aR.z;
 }
 `
 
@@ -44,7 +38,7 @@ varying float vA;
 void main() {
   float d = length(gl_PointCoord - .5);
   if (d > .5) discard;
-  float a = pow(1. - d * 2., 1.6);
-  gl_FragColor = vec4(vC * a * vA, 1.);
+  float a = smoothstep(.5, .32, d);
+  gl_FragColor = vec4(vC, a * vA);
 }
 `

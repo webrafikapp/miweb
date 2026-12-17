@@ -13,8 +13,7 @@ function supportsWebGL(): boolean {
   }
 }
 
-const glow =
-  'radial-gradient(ellipse 60% 55% at 70% 50%, rgba(139,92,246,.28), transparent 70%), radial-gradient(ellipse 40% 40% at 78% 45%, rgba(34,211,238,.16), transparent 70%), #04060f'
+const glow = 'radial-gradient(circle at 72% 50%, rgba(35,64,232,.06) 0 22%, transparent 23%), #ffffff'
 
 export default function GalaxyCanvas({
   className = '',
@@ -57,7 +56,6 @@ export default function GalaxyCanvas({
         handle = createGalaxy(canvas, {
           quality,
           shapes,
-          interactionTarget: canvas.closest<HTMLElement>('section') ?? canvas.parentElement ?? canvas,
           onShape: (n) => onShapeRef.current?.(n),
         })
         setReady(true)

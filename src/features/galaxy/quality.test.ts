@@ -5,7 +5,7 @@ test('phones get the light version', () => {
   expect(getQuality({ width: 390, cores: 8, reducedMotion: false })).toEqual({
     count: 12000,
     bloom: 0,
-    pixelRatio: 1,
+    pixelRatio: 1.5,
     animate: true,
   })
 })
@@ -14,10 +14,10 @@ test('weak CPUs get the light version even on desktop', () => {
   expect(getQuality({ width: 1440, cores: 4, reducedMotion: false }).count).toBe(12000)
 })
 
-test('desktop gets the full galaxy', () => {
+test('desktop gets more ink dots, still without glow', () => {
   expect(getQuality({ width: 1440, cores: 8, reducedMotion: false })).toEqual({
-    count: 40000,
-    bloom: 0.85,
+    count: 26000,
+    bloom: 0,
     pixelRatio: 2,
     animate: true,
   })
