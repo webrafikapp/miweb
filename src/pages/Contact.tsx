@@ -1,4 +1,5 @@
 import { WaDot } from '../components/ui/Button'
+import { SplitTitle } from '../components/ui/SplitTitle'
 import { SITE } from '../config/site'
 import { fr } from '../content/fr'
 import { GREETING, waLink } from '../lib/links'
@@ -12,8 +13,11 @@ export default function Contact() {
     <div className="px-5 pb-24 pt-32 sm:px-9 md:pt-40">
       <div className="mx-auto grid max-w-[1240px] gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
-          <h1 className="font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98]">{c.title}</h1>
-          <p className="mt-7 max-w-md text-[18px] leading-relaxed text-muted">{c.text}</p>
+          <SplitTitle
+            text={c.title}
+            className="font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98]"
+          />
+          <p className="fade-late mt-7 max-w-md text-[18px] leading-relaxed text-muted">{c.text}</p>
 
           <dl className="mt-12 border-t border-ink">
             <div className="border-b border-line py-5">

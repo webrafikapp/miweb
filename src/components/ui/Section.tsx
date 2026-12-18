@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SplitTitle } from './SplitTitle'
 
 /** Editorial row: thin rule on top, small label in the left margin, content on the right. */
 export function SectionRow({
@@ -37,11 +38,14 @@ export function PageHeader({ title, lead, children }: { title: string; lead: str
   return (
     <header className="px-5 pb-14 pt-32 sm:px-9 md:pb-20 md:pt-40">
       <div className="mx-auto max-w-[1240px]">
-        <h1 className="max-w-[16ch] font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98] text-ink">
-          {title}
-        </h1>
-        <p className="mt-7 max-w-[34rem] text-[18px] leading-relaxed text-muted">{lead}</p>
-        {children && <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">{children}</div>}
+        <SplitTitle
+          text={title}
+          className="max-w-[16ch] font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98] text-ink"
+        />
+        <div className="fade-late">
+          <p className="mt-7 max-w-[34rem] text-[18px] leading-relaxed text-muted">{lead}</p>
+          {children && <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">{children}</div>}
+        </div>
       </div>
     </header>
   )
