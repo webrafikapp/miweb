@@ -5,6 +5,7 @@ import { PageHeader, SectionRow } from '../components/ui/Section'
 import { fr } from '../content/fr'
 import { useSeo } from '../lib/useSeo'
 import { Calculator } from './webmaster/Calculator'
+import { RealWork } from '../components/RealWork'
 import { Examples } from './webmaster/Examples'
 import { Info } from './webmaster/Info'
 import { Services } from './webmaster/Services'
@@ -20,6 +21,7 @@ export default function Webmaster() {
         </ButtonA>
       </PageHeader>
       <Services />
+      <RealWork />
       <Examples />
       <Calculator />
       <Info />

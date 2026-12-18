@@ -33,5 +33,23 @@ test('example windows have an accessible name and a touch-friendly hint', async 
     </MemoryRouter>,
   )
   expect(await screen.findByRole('figure', { name: 'Exemple : Restaurant' })).toBeInTheDocument()
-  expect(screen.getByText(/touchez/)).toBeInTheDocument()
+  expect(screen.getAllByText(/touchez/).length).toBeGreaterThan(0)
+})
+
+test('webmaster page shows my real projects with links, before the fictional examples', async () => {
+  render(
+    <MemoryRouter initialEntries={['/webmaster']}>
+      <App />
+    </MemoryRouter>,
+  )
+  const real = await screen.findByRole('heading', { name: 'Sites que j’ai réalisés' })
+  const fictional = screen.getByRole('heading', { name: 'Exemples de réalisations possibles' })
+  expect(real.compareDocumentPosition(fictional) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(screen.getByRole('link', { name: /RocStones/ })).toHaveAttribute('href', 'https://rocstones.ma')
+  expect(screen.getByRole('link', { name: /BNT Luxury Cars/ })).toHaveAttribute('href', 'https://www.bnt.ma')
+  expect(screen.getByText(/Skinino/)).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /Skinino/ })).toBeNull()
+  for (const img of screen.getAllByRole('img', { name: /Capture du site/ })) {
+    expect(img).toHaveAttribute('loading', 'lazy')
+  }
 })

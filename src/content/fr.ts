@@ -56,6 +56,29 @@ export const fr = {
     cta: "Revenir à l'accueil",
   },
 
+  work: {
+    label: 'Réalisations',
+    title: 'Sites que j’ai réalisés',
+    text: 'Des sites en ligne, pour de vrais clients. Survolez ou touchez une fenêtre pour la faire défiler.',
+    visit: 'Voir le site',
+    items: [
+      {
+        name: 'RocStones',
+        url: 'rocstones.ma',
+        href: 'https://rocstones.ma',
+        image: '/images/work/rocstones.webp',
+        text: 'Béton ciré et revêtements décoratifs partout au Maroc. Site en cinq langues, galerie de réalisations et mode sombre.',
+      },
+      {
+        name: 'BNT Luxury Cars',
+        url: 'bnt.ma',
+        href: 'https://www.bnt.ma',
+        image: '/images/work/bnt.webp',
+        text: 'Location de voitures à Al Hoceima et Nador. Recherche par lieu et par dates, présentation de la flotte et réservation en ligne.',
+      },
+    ],
+    also: 'J’ai aussi créé la boutique en ligne Skinino, cosmétiques.',
+  },
   home: {
     hero: {
       title: 'Je crée des sites web et des applications pour les entreprises, les associations et les particuliers.',
