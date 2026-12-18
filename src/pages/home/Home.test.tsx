@@ -13,7 +13,7 @@ function renderHome() {
 
 test('hero title and the two main calls to action', () => {
   renderHome()
-  expect(screen.getByRole('heading', { level: 1, name: 'Je crée des sites web et des applications pour les entreprises du Rif.' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Je crée des sites web et des applications pour les entreprises, les associations et les particuliers.' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Créer mon site web' })).toHaveAttribute('href', '/webmaster')
   expect(screen.getByRole('link', { name: 'Créer mon application' })).toHaveAttribute('href', '/applications')
 })

@@ -6,7 +6,7 @@ test('home uses the owner’s real facts', () => {
   expect(about).toContain('Plus de 10 ans')
   expect(about).toContain('français, darija et espagnol')
   expect(fr.home.motto).toBe("L'image de votre entreprise, c'est ce qui compte.")
-  expect(fr.home.hero.title).toBe('Je crée des sites web et des applications pour les entreprises du Rif.')
+  expect(fr.home.hero.title).toBe('Je crée des sites web et des applications pour les entreprises, les associations et les particuliers.')
 })
 
 test('R-GYM is described as already in use, without invented numbers', () => {

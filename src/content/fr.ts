@@ -28,7 +28,7 @@ export const fr = {
     home: {
       title: 'GoWebs — Sites web & applications sur mesure à Al Hoceima',
       description:
-        "Création de sites web et d'applications de gestion sur mesure pour les entreprises d'Al Hoceima et de tout le Maroc. Prix clairs, contact direct avec votre développeur.",
+        "Création de sites web et d'applications de gestion sur mesure pour les entreprises, les associations et les particuliers, partout au Maroc. Prix clairs, contact direct avec votre développeur.",
     },
     webmaster: {
       title: 'Création de site web — prix en MAD | GoWebs',
@@ -58,9 +58,9 @@ export const fr = {
 
   home: {
     hero: {
-      title: 'Je crée des sites web et des applications pour les entreprises du Rif.',
+      title: 'Je crée des sites web et des applications pour les entreprises, les associations et les particuliers.',
       subtitle:
-        'Restaurants, pharmacies, salles de sport, commerces. Vous me parlez directement, je fais le travail, et je reste là après la mise en ligne.',
+        'Commerces, restaurants, pharmacies, salles de sport, associations, projets personnels. Vous me parlez directement, je fais le travail, et je reste là après la mise en ligne.',
       ctaWeb: 'Créer mon site web',
       ctaApp: 'Créer mon application',
       shapes: {
@@ -89,7 +89,7 @@ export const fr = {
     about: {
       label: 'Qui suis-je',
       title: 'Rafik, développeur à Al Hoceima.',
-      p1: 'Plus de 10 ans que je crée des sites web et des applications. Je conçois et je code moi-même chaque projet GoWebs, pour des commerces et des entreprises d’ici.',
+      p1: 'Plus de 10 ans que je crée des sites web et des applications. Je conçois et je code moi-même chaque projet GoWebs, pour des entreprises, des associations et des particuliers.',
       p2: 'Pas d’agence, pas de commercial entre nous. Quand vous m’écrivez sur WhatsApp, c’est moi qui réponds, en français, darija et espagnol.',
       cta: 'Écrire à Rafik',
       alt: 'Rafik, fondateur de GoWebs',
