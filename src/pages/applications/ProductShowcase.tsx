@@ -1,4 +1,5 @@
 import { ButtonA } from '../../components/ui/Button'
+import { LineIcon } from '../../components/icons/line'
 import { SectionRow } from '../../components/ui/Section'
 import { mailtoLink } from '../../lib/links'
 
@@ -32,9 +33,12 @@ export function ProductShowcase({ id, label, t }: { id: string; label: string; t
             {t.cta}
           </ButtonA>
         </div>
-        <ul className="border-t border-ink">
+        <ul className="grid content-start gap-3 rounded-[20px] bg-soft p-4 sm:grid-cols-2 sm:p-5">
           {t.features.map((f) => (
-            <li key={f} className="border-b border-line py-4 text-[16px]">
+            <li key={f} className="flex gap-3 rounded-[14px] bg-white p-4 text-[15px] leading-snug shadow-[0_1px_2px_rgba(11,11,12,.05)]">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blue text-white">
+                <LineIcon name="check" size={13} strokeWidth={3} />
+              </span>
               {f}
             </li>
           ))}
@@ -50,7 +54,7 @@ export function ProductShowcase({ id, label, t }: { id: string; label: string; t
               height={s.height}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full rounded-md border border-line bg-[#2b2b2b] shadow-[0_18px_40px_-24px_rgba(11,11,12,.45)]"
+              className="block h-auto w-full rounded-[14px] border border-line bg-[#2b2b2b] shadow-[0_24px_50px_-28px_rgba(11,11,12,.5)]"
             />
             <figcaption className="mt-3 text-[15px] text-muted">{s.caption}</figcaption>
           </figure>

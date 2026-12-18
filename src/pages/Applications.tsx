@@ -1,6 +1,8 @@
 import { ButtonA } from '../components/ui/Button'
 import { FinalCta } from '../components/ui/FinalCta'
-import { PageHeader, SectionRow } from '../components/ui/Section'
+import { LineIcon } from '../components/icons/line'
+import { MiniArt } from '../components/illustrations/MiniArt'
+import { H2, PageHeader, SectionRow, card } from '../components/ui/Section'
 import { fr } from '../content/fr'
 import { useSeo } from '../lib/useSeo'
 import { AppDevis } from './applications/AppDevis'
@@ -18,15 +20,25 @@ export default function Applications() {
           {a.intro.cta}
         </ButtonA>
       </PageHeader>
-      <SectionRow label={a.types.title}>
-        <dl className="grid gap-x-12 sm:grid-cols-2">
+      <SectionRow label={a.types.title} labelledBy="types-title">
+        <H2 id="types-title">{a.types.heading}</H2>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {a.types.items.map((i) => (
-            <div key={i.title} className="border-b border-line py-5 sm:[&:nth-child(-n+2)]:border-t first:border-t">
-              <dt className="font-display text-[19px] font-extrabold">{i.title}</dt>
-              <dd className="mt-1 text-[15px] text-muted">{i.text}</dd>
-            </div>
+            <li
+              key={i.title}
+              className={`${card} p-3.5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#cfd6fb] hover:shadow-[0_18px_40px_-24px_rgba(35,64,232,.35)]`}
+            >
+              <MiniArt name={i.art} />
+              <div className="px-1.5 pb-1.5 pt-4">
+                <h3 className="flex items-center gap-2 font-display text-[18px] font-extrabold">
+                  <LineIcon name={i.icon} size={18} strokeWidth={2} className="text-blue" />
+                  {i.title}
+                </h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{i.text}</p>
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </SectionRow>
       <AppExamples />
       <Yokka />

@@ -132,6 +132,7 @@ export const fr = {
     motto: "L'image de votre entreprise, c'est ce qui compte.",
     why: {
       label: 'Comment je travaille',
+      title: 'Pourquoi travailler avec moi',
       items: [
         { title: 'Des prix affichés', text: 'Le calculateur vous donne une estimation en dirhams avant même de m’écrire.' },
         { title: 'Une réponse rapide', text: 'Je réponds sur WhatsApp en moins de 24 h, sans jargon technique.' },
@@ -164,15 +165,16 @@ export const fr = {
     },
     services: {
       title: 'Ce que je peux créer',
+      heading: 'Un site adapté à votre activité',
       items: [
-        { title: 'Site vitrine', text: 'Présenter votre activité, vos horaires, votre adresse sur Google Maps.' },
-        { title: 'E-commerce', text: 'Vendre en ligne avec panier, paiement et suivi des commandes.' },
-        { title: 'Portfolio', text: 'Montrer vos réalisations : photographe, architecte, artisan.' },
-        { title: 'Blog', text: 'Publier des articles et attirer des visiteurs depuis Google.' },
-        { title: 'Réservation', text: 'Tables, chambres, rendez-vous : vos clients réservent seuls.' },
-        { title: 'Espace membre', text: 'Un accès privé pour vos clients ou adhérents.' },
-        { title: 'Multilingue', text: 'Français, arabe, anglais, espagnol.' },
-        { title: 'SEO', text: 'Être trouvé sur Google par les clients de votre ville.' },
+        { title: 'Site vitrine', art: 'vitrine', icon: 'globe', text: 'Présenter votre activité, vos horaires, votre adresse sur Google Maps.' },
+        { title: 'E-commerce', art: 'ecommerce', icon: 'cart', text: 'Vendre en ligne avec panier, paiement et suivi des commandes.' },
+        { title: 'Portfolio', art: 'portfolio', icon: 'image', text: 'Montrer vos réalisations : photographe, architecte, artisan.' },
+        { title: 'Blog', art: 'blog', icon: 'pen', text: 'Publier des articles et attirer des visiteurs depuis Google.' },
+        { title: 'Réservation', art: 'reservation', icon: 'calendar', text: 'Tables, chambres, rendez-vous : vos clients réservent seuls.' },
+        { title: 'Espace membre', art: 'membre', icon: 'lock', text: 'Un accès privé pour vos clients ou adhérents.' },
+        { title: 'Multilingue', art: 'multilingue', icon: 'languages', text: 'Français, arabe, anglais, espagnol.' },
+        { title: 'SEO', art: 'seo', icon: 'search', text: 'Être trouvé sur Google par les clients de votre ville.' },
       ],
     },
     examples: {
@@ -187,6 +189,7 @@ export const fr = {
       text: "Choisissez vos options : le prix s'affiche en direct, en dirhams.",
       groups: { type: 'Type de site', pages: 'Nombre de pages', design: 'Design', seo: 'Référencement (SEO)', extras: 'Options' },
       estimateLabel: 'Estimation',
+      summaryLabel: 'Votre sélection',
       note: 'Estimation pour la création. Le prix final peut varier.',
       yearly: 'Frais annuels non inclus : hébergement à partir de 400 MAD/an, nom de domaine à partir de 150 MAD/an.',
       autonomy: 'Autonomie totale : vous recevez tous les accès pour renouveler vous-même hébergement et domaine.',
@@ -194,6 +197,7 @@ export const fr = {
       cta: 'Discuter de ce devis',
     },
     included: {
+      label: 'Inclus',
       title: 'Inclus dans chaque site',
       items: [
         'Design adapté au mobile, à la tablette et à l’ordinateur',
@@ -206,6 +210,7 @@ export const fr = {
       other: 'Paiement en ligne (e-commerce) et réservation sont des options du calculateur. Une autre intégration (CRM, logiciel de caisse…) ? Sur devis.',
     },
     payment: {
+      label: 'Paiement',
       title: 'Paiement en trois fois',
       steps: [
         { pct: '30 %', title: 'Lancement', text: 'On confirme le projet, je commence le design.' },
@@ -213,6 +218,10 @@ export const fr = {
         { pct: '30 %', title: 'Mise en ligne', text: 'Après les derniers tests, le site est publié.' },
       ],
       discount: '5 % de remise si vous réglez la totalité au démarrage.',
+    },
+    practical: {
+      label: 'En pratique',
+      title: 'Délais et suivi',
     },
     delays: {
       title: 'Délais',
@@ -233,6 +242,9 @@ export const fr = {
     },
     faq: {
       title: 'Questions fréquentes',
+      more: 'Une autre question ? Écrivez-moi, je vous réponds directement.',
+      cta: 'Poser ma question',
+      message: 'Bonjour GoWebs, j’ai une question sur la création de mon site.',
       items: [
         {
           q: 'Que comprend le prix ? Y a-t-il des frais cachés ?',
@@ -283,13 +295,14 @@ export const fr = {
     },
     types: {
       title: 'Ce que je développe',
+      heading: 'Une application pour chaque métier',
       items: [
-        { title: 'Restaurant', text: 'Commandes, menu, caisse, tickets cuisine.' },
-        { title: 'Pharmacie', text: 'Stock, ventes, fournisseurs, alertes de rupture et de péremption.' },
-        { title: 'Point de vente & stock', text: 'Caisse, inventaire, entrées et sorties de marchandises.' },
-        { title: 'Salle de sport', text: 'Abonnements, pointage biométrique, paiements.' },
-        { title: 'Gestion d’entreprise', text: 'Clients, factures, documents, tâches administratives.' },
-        { title: 'Applications web et mobiles', text: 'Un outil sur mesure accessible partout.' },
+        { title: 'Restaurant', art: 'restaurant', icon: 'utensils', text: 'Commandes, menu, caisse, tickets cuisine.' },
+        { title: 'Pharmacie', art: 'pharmacie', icon: 'pill', text: 'Stock, ventes, fournisseurs, alertes de rupture et de péremption.' },
+        { title: 'Point de vente & stock', art: 'pos', icon: 'box', text: 'Caisse, inventaire, entrées et sorties de marchandises.' },
+        { title: 'Salle de sport', art: 'gym', icon: 'dumbbell', text: 'Abonnements, pointage biométrique, paiements.' },
+        { title: 'Gestion d’entreprise', art: 'entreprise', icon: 'briefcase', text: 'Clients, factures, documents, tâches administratives.' },
+        { title: 'Applications web et mobiles', art: 'mobile', icon: 'phone', text: 'Un outil sur mesure accessible partout.' },
       ],
     },
     examples: {

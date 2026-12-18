@@ -11,7 +11,7 @@ import { WhyMe } from './home/WhyMe'
 function Motto() {
   return (
     <section className="px-5 sm:px-9">
-      <blockquote className="mx-auto max-w-[1240px] border-t border-line py-20 md:py-28">
+      <blockquote className="mx-auto max-w-[1240px] py-16 md:py-24">
         <p className="max-w-[20ch] font-display text-[clamp(2rem,5.4vw,4.4rem)] font-extrabold leading-[1.02] text-ink">
           <span className="text-blue">«&nbsp;</span>
           {fr.home.motto}

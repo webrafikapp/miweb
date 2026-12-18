@@ -1,29 +1,38 @@
 import type { ReactNode } from 'react'
 import { SplitTitle } from './SplitTitle'
 
-/** Editorial row: thin rule on top, small label in the left margin, content on the right. */
+/** Section: small blue tag on top, then the content at full width. `tone="soft"` gives it a pale blue-grey background. */
 export function SectionRow({
   label,
   id,
   labelledBy,
   className = '',
+  tone = 'white',
   children,
 }: {
   label: string
   id?: string
   labelledBy?: string
   className?: string
+  tone?: 'white' | 'soft'
   children: ReactNode
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`px-5 sm:px-9 ${className}`}>
-      <div className="mx-auto grid max-w-[1240px] gap-6 border-t border-line py-16 md:grid-cols-[200px_1fr] md:gap-10 md:py-24">
-        <p className="pt-1 text-[14px] text-muted">{label}</p>
-        <div className="min-w-0">{children}</div>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`scroll-mt-20 px-5 sm:px-9 ${tone === 'soft' ? 'bg-soft' : ''} ${className}`}
+    >
+      <div className="mx-auto max-w-[1240px] py-16 md:py-24">
+        <p className="text-[14px] font-semibold text-blue">{label}</p>
+        <div className="mt-3 min-w-0">{children}</div>
       </div>
     </section>
   )
 }
+
+/** White rounded card used across sections. */
+export const card = 'rounded-[20px] border border-line bg-white'
 
 export function H2({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) {
   return (
@@ -65,7 +74,7 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={`px-5 sm:px-9 ${className}`}>
-      <div className="mx-auto w-full max-w-[1240px] border-t border-line py-16 md:py-24">{children}</div>
+      <div className="mx-auto w-full max-w-[1240px] py-16 md:py-24">{children}</div>
     </section>
   )
 }

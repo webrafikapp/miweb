@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { waLink } from '../../lib/links'
 
-type Variant = 'primary' | 'link' | 'whatsapp'
+type Variant = 'primary' | 'link' | 'whatsapp' | 'light'
 
 const styles: Record<Variant, string> = {
   primary:
-    'min-h-11 rounded-[4px] bg-blue px-5 py-3 text-white transition-colors duration-200 hover:bg-blue-dark',
+    'min-h-11 rounded-full bg-blue px-5 py-3 text-white transition-colors duration-200 hover:bg-blue-dark',
   link: 'min-h-11 py-3 text-ink underline decoration-2 underline-offset-[7px] decoration-ink transition-colors hover:decoration-blue',
   whatsapp:
     'min-h-11 rounded-full bg-ink px-5 py-3 text-white transition-colors duration-200 hover:bg-[#26272b]',
+  light: 'min-h-11 rounded-full bg-white px-5 py-3 text-ink transition-colors duration-200 hover:bg-[#eef1fe]',
 }
 
 const base = 'inline-flex items-center justify-center gap-2.5 text-[15px] font-semibold'
@@ -57,13 +58,15 @@ export function WhatsAppButton({
   message,
   label = 'WhatsApp',
   className = '',
+  variant = 'whatsapp',
 }: {
   message?: string
   label?: string
   className?: string
+  variant?: 'whatsapp' | 'light'
 }) {
   return (
-    <ButtonA href={waLink(message)} variant="whatsapp" className={className}>
+    <ButtonA href={waLink(message)} variant={variant} className={className}>
       <WaDot />
       {label}
     </ButtonA>

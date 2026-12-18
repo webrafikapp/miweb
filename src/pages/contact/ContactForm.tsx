@@ -6,7 +6,7 @@ import { validateContact, type ContactErrors, type ContactInput, type ProjectTyp
 import { mailtoLink, waLink } from '../../lib/links'
 
 const field =
-  'w-full border-0 border-b bg-transparent px-0 py-2.5 text-[17px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_1px_0_0_#2340e8] focus:outline-none focus:ring-0'
+  'mt-2 w-full rounded-[12px] border bg-white px-4 py-3 text-[16px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_0_0_3px_rgba(35,64,232,.15)] focus:outline-none'
 
 export function ContactForm() {
   const t = fr.contact.form
@@ -48,13 +48,13 @@ export function ContactForm() {
     'aria-invalid': errors[k] ? true : undefined,
     'aria-describedby': errors[k] ? `c-${k}-err` : undefined,
   })
-  const border = (k: keyof ContactInput) => (errors[k] ? 'border-error' : 'border-ink')
+  const border = (k: keyof ContactInput) => (errors[k] ? 'border-error' : 'border-line')
 
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-8">
-      <div className="grid gap-8 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-nom" className="block text-[13px] text-muted">
+          <label htmlFor="c-nom" className="block text-[14px] font-semibold text-ink">
             {t.nom}
           </label>
           <input
@@ -68,7 +68,7 @@ export function ContactForm() {
           {err('nom')}
         </div>
         <div>
-          <label htmlFor="c-telephone" className="block text-[13px] text-muted">
+          <label htmlFor="c-telephone" className="block text-[14px] font-semibold text-ink">
             {t.telephone}
           </label>
           <input
@@ -86,14 +86,14 @@ export function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="c-type" className="block text-[13px] text-muted">
+        <label htmlFor="c-type" className="block text-[14px] font-semibold text-ink">
           {t.type}
         </label>
         <select
           id="c-type"
           value={v.type}
           onChange={(e) => update('type', e.target.value as ProjectType)}
-          className={`${field} border-ink`}
+          className={`${field} border-line`}
         >
           {(Object.keys(t.types) as ProjectType[]).map((k) => (
             <option key={k} value={k}>
@@ -103,7 +103,7 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="c-message" className="block text-[13px] text-muted">
+        <label htmlFor="c-message" className="block text-[14px] font-semibold text-ink">
           {t.message}
         </label>
         <textarea
