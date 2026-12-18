@@ -49,3 +49,12 @@ test('the chosen design option explains what it includes, visible on phones too'
   fireEvent.click(screen.getByLabelText(/SEO avancé/))
   expect(screen.getByText('Recherche, vitesse, schema markup')).toBeVisible()
 })
+
+test('site types show their full price, never a minus sign', () => {
+  render(<Calculator />)
+  const group = screen.getByRole('group', { name: /type/i })
+  expect(group.textContent).not.toMatch(/−/)
+  expect(group.textContent).toContain('2\u00a0500\u00a0MAD')
+  expect(group.textContent).toContain('2\u00a0000\u00a0MAD')
+  expect(group.textContent).toContain('8\u00a0000\u00a0MAD')
+})

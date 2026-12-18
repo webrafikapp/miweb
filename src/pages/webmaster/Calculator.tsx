@@ -4,6 +4,7 @@ import { WhatsAppButton } from '../../components/ui/Button'
 import { H2, SectionRow } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
 import {
+  BASE_PRICE,
   DEFAULT_SELECTION,
   OPTIONS,
   buildDevisMessage,
@@ -28,13 +29,17 @@ function Choice({
   checked,
   onChange,
   option,
+  fullPrice = false,
 }: {
   type: 'radio' | 'checkbox'
   name: string
   checked: boolean
   onChange: () => void
   option: Option<string>
+  /** Show the full price (base + delta) instead of the difference. */
+  fullPrice?: boolean
 }) {
+  const extra = fullPrice ? formatMAD(BASE_PRICE + option.delta) : deltaLabel(option.delta)
   return (
     <label className="relative cursor-pointer">
       <input type={type} name={name} checked={checked} onChange={onChange} className="peer sr-only" />
@@ -46,7 +51,7 @@ function Choice({
           />
         )}
         {option.label}
-        {deltaLabel(option.delta) && <span className="text-[13px] text-muted">{deltaLabel(option.delta)}</span>}
+        {extra && <span className="text-[13px] text-muted">{extra}</span>}
       </span>
     </label>
   )
@@ -80,6 +85,7 @@ export function Calculator() {
                     type="radio"
                     name={key}
                     option={o}
+                    fullPrice={key === 'type'}
                     checked={sel[key] === o.id}
                     onChange={() => setSingle(key, o.id as Selection[typeof key])}
                   />
