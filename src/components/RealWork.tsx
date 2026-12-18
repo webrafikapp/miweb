@@ -12,14 +12,14 @@ export function RealWork() {
       <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
         {t.items.map((s) => (
           <article key={s.url} className="min-w-0">
-            <BrowserFrame url={s.url} label={`${s.name}, ${s.url}`} still={'status' in s}>
+            <BrowserFrame url={s.url} label={`${s.name}, ${s.url}`}>
               <img
                 src={s.image}
                 alt={`Capture du site ${s.name}`}
                 width={760}
                 loading="lazy"
                 decoding="async"
-                className={'status' in s ? 'block h-[340px] w-full object-cover object-left-top sm:h-[380px]' : 'block h-auto w-full'}
+                className="block h-auto w-full"
               />
             </BrowserFrame>
             <div className="mt-5 flex flex-wrap items-baseline gap-x-3">

@@ -6,9 +6,7 @@ export function BrowserFrame({
   label,
   children,
   className = '',
-  still = false,
 }: {
-  still?: boolean
   url: string
   label: string
   children: ReactNode
@@ -29,7 +27,7 @@ export function BrowserFrame({
         </span>
       </div>
       <div className="relative h-[340px] overflow-hidden bg-white sm:h-[380px]">
-        <div className={still ? '' : "transition-transform duration-[6000ms] ease-in-out group-hover:-translate-y-[calc(100%-380px)] group-focus:-translate-y-[calc(100%-380px)] motion-reduce:transition-none"}>
+        <div className="transition-transform duration-[6000ms] ease-in-out group-hover:-translate-y-[calc(100%-380px)] group-focus:-translate-y-[calc(100%-380px)] motion-reduce:transition-none">
           {children}
         </div>
       </div>

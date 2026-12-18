@@ -60,7 +60,7 @@ test('unpublished project is shown as coming soon, without a link', async () => 
       <App />
     </MemoryRouter>,
   )
-  expect(await screen.findByRole('heading', { name: 'Atelier béton' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'AM Atelier' })).toBeInTheDocument()
   expect(screen.getByText('Bientôt en ligne')).toBeInTheDocument()
-  expect(screen.queryByRole('link', { name: /Atelier béton/ })).toBeNull()
+  expect(screen.queryByRole('link', { name: /AM Atelier/ })).toBeNull()
 })
