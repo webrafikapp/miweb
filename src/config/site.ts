@@ -2,7 +2,7 @@
 // confirm it with the owner before the first publish.
 export const SITE = {
   name: 'GoWebs',
-  url: 'https://gowebs.site',
+  url: 'https://www.gowebs.site',
   whatsapp: '212639083315',
   whatsappDisplay: '+212 639 083 315',
   email: 'contact@gowebs.site',

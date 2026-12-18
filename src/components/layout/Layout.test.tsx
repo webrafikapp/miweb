@@ -66,9 +66,9 @@ test('mobile menu toggles and closes with Escape', () => {
 test('each page declares its own canonical URL', async () => {
   renderAt('/webmaster')
   await waitFor(() =>
-    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://gowebs.site/webmaster'),
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://www.gowebs.site/webmaster'),
   )
-  expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe('https://gowebs.site/webmaster')
+  expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe('https://www.gowebs.site/webmaster')
 })
 
 test('404 page asks search engines not to index it', async () => {
