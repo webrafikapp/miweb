@@ -61,9 +61,11 @@ export const fr = {
     title: 'Sites que j’ai réalisés',
     text: 'De vrais projets, pour de vrais clients. Survolez ou touchez une fenêtre pour la faire défiler.',
     visit: 'Voir le site',
+    more: 'Voir les réalisations',
     items: [
       {
         name: 'RocStones',
+        kind: 'Béton ciré, partout au Maroc',
         url: 'rocstones.ma',
         href: 'https://rocstones.ma',
         image: '/images/work/rocstones.webp',
@@ -71,6 +73,7 @@ export const fr = {
       },
       {
         name: 'BNT Luxury Cars',
+        kind: 'Location de voitures, Al Hoceima et Nador',
         url: 'bnt.ma',
         href: 'https://www.bnt.ma',
         image: '/images/work/bnt.webp',
@@ -78,6 +81,7 @@ export const fr = {
       },
       {
         name: 'AM Atelier',
+        kind: 'Microciment et béton ciré',
         url: 'Projet en cours',
         status: 'Bientôt en ligne',
         image: '/images/work/am-atelier.webp',

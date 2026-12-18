@@ -112,3 +112,11 @@ test('calculator total fits its column at 1024px even with every option', async 
   })
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('"Voir les réalisations" on home lands on the projects section of webmaster', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Voir les réalisations' }).click()
+  await expect(page).toHaveURL(/\/webmaster#realisations$/)
+  await expect(page.getByRole('heading', { name: 'Sites que j’ai réalisés' })).toBeInViewport()
+})

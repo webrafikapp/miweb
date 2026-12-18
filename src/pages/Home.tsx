@@ -1,7 +1,7 @@
 import { FinalCta } from '../components/ui/FinalCta'
 import { fr } from '../content/fr'
 import { useSeo } from '../lib/useSeo'
-import { RealWork } from '../components/RealWork'
+import { WorkTeaser } from '../components/WorkTeaser'
 import { AboutMe } from './home/AboutMe'
 import { Hero } from './home/Hero'
 import { Process } from './home/Process'
@@ -31,7 +31,7 @@ export default function Home() {
       <Hero />
       <WhatIDo />
       <AboutMe />
-      <RealWork />
+      <WorkTeaser />
       <Motto />
       <WhyMe />
       <Process />

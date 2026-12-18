@@ -6,7 +6,7 @@ import { fr } from '../content/fr'
 export function RealWork() {
   const t = fr.work
   return (
-    <SectionRow label={t.label} labelledBy="work-title">
+    <SectionRow id="realisations" label={t.label} labelledBy="work-title">
       <H2 id="work-title">{t.title}</H2>
       <p className="mt-4 text-[16px] text-muted">{t.text}</p>
       <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">

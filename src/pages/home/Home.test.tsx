@@ -43,8 +43,12 @@ test('shows the owner’s motto', () => {
   expect(screen.getByText("L'image de votre entreprise, c'est ce qui compte.")).toBeInTheDocument()
 })
 
-test('home shows my real projects', async () => {
+test('home shows a short list of my real projects, linking to the full section on webmaster', async () => {
   renderHome()
   expect(await screen.findByRole('heading', { name: 'Sites que j’ai réalisés' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /RocStones/ })).toHaveAttribute('href', 'https://rocstones.ma')
+  expect(screen.getByRole('link', { name: /BNT Luxury Cars/ })).toHaveAttribute('href', 'https://www.bnt.ma')
+  expect(screen.getByText('AM Atelier')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Voir les réalisations' })).toHaveAttribute('href', '/webmaster#realisations')
+  expect(screen.queryAllByRole('img', { name: /Capture du site/ })).toHaveLength(0)
 })

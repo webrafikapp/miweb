@@ -10,9 +10,24 @@ export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation()
   const reduce = useReducedMotion()
 
+  // New page: start at the top, or at the #section the link points to
+  // (the page is lazy-loaded, so wait a little for that section to exist).
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [location.pathname])
+    const id = location.hash.slice(1)
+    if (!id) {
+      window.scrollTo(0, 0)
+      return
+    }
+    let frame = 0
+    let tries = 0
+    const find = () => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView()
+      else if (tries++ < 120) frame = requestAnimationFrame(find)
+    }
+    find()
+    return () => cancelAnimationFrame(frame)
+  }, [location.pathname, location.hash])
 
   return (
     <>
