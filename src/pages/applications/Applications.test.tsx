@@ -24,7 +24,7 @@ test('three example app windows, marked as fictional', async () => {
 
 test('R-GYM demo is requested by email', async () => {
   await renderPage()
-  expect(screen.getByRole('link', { name: 'Demander une démo' }).getAttribute('href')).toMatch(
+  expect(screen.getByRole('link', { name: 'Demander une démo de R-GYM' }).getAttribute('href')).toMatch(
     /^mailto:contact@gowebs\.site\?subject=D%C3%A9mo%20R-GYM/,
   )
 })

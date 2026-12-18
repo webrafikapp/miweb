@@ -6,6 +6,7 @@ import { useSeo } from '../lib/useSeo'
 import { AppDevis } from './applications/AppDevis'
 import { AppExamples } from './applications/Examples'
 import { RGym } from './applications/RGym'
+import { Yokka } from './applications/Yokka'
 
 export default function Applications() {
   useSeo('applications')
@@ -28,6 +29,7 @@ export default function Applications() {
         </dl>
       </SectionRow>
       <AppExamples />
+      <Yokka />
       <RGym />
       <AppDevis />
       <FinalCta title={a.finalCta.title} cta={a.finalCta.cta} message={a.finalCta.message} />
