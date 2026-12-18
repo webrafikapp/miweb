@@ -59,7 +59,7 @@ export const fr = {
   work: {
     label: 'Réalisations',
     title: 'Sites que j’ai réalisés',
-    text: 'Des sites en ligne, pour de vrais clients. Survolez ou touchez une fenêtre pour la faire défiler.',
+    text: 'De vrais projets, pour de vrais clients. Survolez ou touchez une fenêtre pour la faire défiler.',
     visit: 'Voir le site',
     items: [
       {
@@ -75,6 +75,13 @@ export const fr = {
         href: 'https://www.bnt.ma',
         image: '/images/work/bnt.webp',
         text: 'Location de voitures à Al Hoceima et Nador. Recherche par lieu et par dates, présentation de la flotte et réservation en ligne.',
+      },
+      {
+        name: 'Atelier béton',
+        url: 'Projet en cours',
+        status: 'Bientôt en ligne',
+        image: '/images/work/atelier-beton.webp',
+        text: 'Béton ciré et microciment au Maroc. Textures, avant / après, projets, FAQ et demande de devis sous 24 h.',
       },
     ],
     also: 'J’ai aussi créé la boutique en ligne Skinino, cosmétiques.',
@@ -302,6 +309,12 @@ export const fr = {
       ],
       license: 'Licence à vie, mises à jour gratuites incluses.',
       tech: 'Développée en Python avec CustomTkinter.',
+      shotsNote: 'Captures réelles de l’application.',
+      shots: [
+        { src: '/images/rgym/tableau-de-bord.webp', alt: 'R-GYM : tableau de bord', caption: 'Tableau de bord' },
+        { src: '/images/rgym/membres.webp', alt: 'R-GYM : gestion des membres', caption: 'Gestion des membres' },
+        { src: '/images/rgym/empreintes.webp', alt: 'R-GYM : empreintes digitales', caption: 'Empreintes digitales (ZKTeco)' },
+      ],
       cta: 'Demander une démo',
       mailSubject: 'Démo R-GYM',
       mailBody: 'Bonjour GoWebs, je souhaite une démonstration de R-GYM.',

@@ -27,6 +27,23 @@ export function RGym() {
           ))}
         </ul>
       </div>
+      <div className="mt-14 grid gap-6 md:grid-cols-2">
+        {t.shots.map((s, i) => (
+          <figure key={s.src} className={i === 0 ? 'md:col-span-2' : ''}>
+            <img
+              src={s.src}
+              alt={s.alt}
+              width={i === 0 ? 1400 : 1000}
+              height={i === 0 ? 751 : 538}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-md border border-line bg-[#2b2b2b] shadow-[0_18px_40px_-24px_rgba(11,11,12,.45)]"
+            />
+            <figcaption className="mt-3 text-[15px] text-muted">{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-6 text-[14px] text-muted">{t.shotsNote}</p>
     </SectionRow>
   )
 }

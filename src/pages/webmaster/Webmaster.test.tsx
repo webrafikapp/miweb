@@ -53,3 +53,14 @@ test('webmaster page shows my real projects with links, before the fictional exa
     expect(img).toHaveAttribute('loading', 'lazy')
   }
 })
+
+test('unpublished project is shown as coming soon, without a link', async () => {
+  render(
+    <MemoryRouter initialEntries={['/webmaster']}>
+      <App />
+    </MemoryRouter>,
+  )
+  expect(await screen.findByRole('heading', { name: 'Atelier béton' })).toBeInTheDocument()
+  expect(screen.getByText('Bientôt en ligne')).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /Atelier béton/ })).toBeNull()
+})
