@@ -20,14 +20,14 @@ export function Footer() {
         </div>
         <div>
           <h2 className="mb-4 text-[14px] text-[#b4b6bd]">{fr.footer.contactTitle}</h2>
-          <ul className="space-y-3 text-[15px]">
+          <ul className="text-[15px]">
             <li>
-              <a href={waLink(GREETING)} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              <a href={waLink(GREETING)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline">
                 WhatsApp {SITE.whatsappDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${SITE.email}`} className="hover:underline">
+              <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center hover:underline">
                 {SITE.email}
               </a>
             </li>
@@ -36,10 +36,10 @@ export function Footer() {
         </div>
         <div>
           <h2 className="mb-4 text-[14px] text-[#b4b6bd]">{fr.footer.pagesTitle}</h2>
-          <ul className="space-y-3 text-[15px]">
+          <ul className="text-[15px]">
             {NAV_ITEMS.map((i) => (
               <li key={i.to}>
-                <Link to={i.to} className="hover:underline">
+                <Link to={i.to} className="inline-flex min-h-11 items-center hover:underline">
                   {i.label}
                 </Link>
               </li>

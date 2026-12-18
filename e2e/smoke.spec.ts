@@ -71,3 +71,44 @@ test('small phone: the hero title is below the galaxy, not on top of it', async 
   expect(canvasBox && titleBox).toBeTruthy()
   expect(titleBox!.y).toBeGreaterThanOrEqual(canvasBox!.y + canvasBox!.height - 1)
 })
+
+for (const width of [768, 1024]) {
+  for (const p of pages) {
+    test(`no horizontal scroll on ${p.path} at ${width}px (tablet / small laptop)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(p.path)
+      await expect(page.getByRole('heading', { level: 1, name: p.h1 })).toBeVisible()
+      await page.waitForTimeout(800)
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+      expect(scrollWidth).toBeLessThanOrEqual(width)
+    })
+  }
+}
+
+test('footer and text links are easy to tap on a phone (at least 44px tall)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const path of ['/', '/contact']) {
+    await page.goto(path)
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll('footer a, main a')]
+        .filter((a) => !a.closest('p'))
+        .map((a) => ({ t: (a.textContent || '').trim().slice(0, 30), h: Math.round(a.getBoundingClientRect().height) }))
+        .filter((x) => x.h > 0 && x.h < 44),
+    )
+    expect(small, path).toEqual([])
+  }
+})
+
+test('calculator total fits its column at 1024px even with every option', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 })
+  await page.goto('/webmaster')
+  for (const label of ['E-commerce', 'Plus de 20 pages', 'Design premium', 'SEO avancé', 'Site multilingue', 'Réservation / prise de RDV', 'Espace membre / connexion']) {
+    await page.locator('label', { hasText: label }).first().click()
+  }
+  await expect(page.getByTestId('devis-amount')).toHaveText(/29\s000\sMAD/, { timeout: 5000 })
+  const overflow = await page.evaluate(() => {
+    const p = document.querySelector('[data-testid="devis-amount"]')!.closest('p')!
+    return p.scrollWidth - p.clientWidth
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+})

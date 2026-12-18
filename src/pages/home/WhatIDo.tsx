@@ -16,7 +16,7 @@ function Column({ title, text, items, to, cta }: { title: string; text: string; 
       </ul>
       <Link
         to={to}
-        className="mt-7 inline-block font-semibold text-ink underline decoration-2 underline-offset-[7px] hover:decoration-blue"
+        className="mt-4 inline-flex min-h-11 items-center font-semibold text-ink underline decoration-2 underline-offset-[7px] hover:decoration-blue"
       >
         {cta}
       </Link>

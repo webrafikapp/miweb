@@ -114,9 +114,9 @@ export function Calculator() {
           </fieldset>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        <aside className="@container lg:sticky lg:top-28 lg:self-start">
           <p className="text-[13px] text-muted">{t.estimateLabel}</p>
-          <p className="mt-2 font-display text-[clamp(2.8rem,6vw,4.4rem)] font-extrabold leading-none text-blue">
+          <p className="mt-2 font-display text-[clamp(2.2rem,15cqi,4.4rem)] font-extrabold leading-none whitespace-nowrap text-blue">
             <AnimatedNumber value={total} format={format} testId="devis-amount" />
           </p>
           <p className="mt-4 text-[14px] text-muted">{t.note}</p>

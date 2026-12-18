@@ -23,7 +23,7 @@ export default function Contact() {
                   href={waLink(GREETING)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold hover:text-blue"
+                  className="inline-flex min-h-11 items-center gap-3 font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold hover:text-blue"
                 >
                   <WaDot />
                   {SITE.whatsappDisplay}
@@ -33,7 +33,7 @@ export default function Contact() {
             <div className="border-b border-line py-5">
               <dt className="text-[13px] text-muted">{c.emailTitle}</dt>
               <dd className="mt-1 text-[18px]">
-                <a href={`mailto:${SITE.email}`} className="underline decoration-1 underline-offset-4 hover:text-blue">
+                <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-blue">
                   {SITE.email}
                 </a>
               </dd>
