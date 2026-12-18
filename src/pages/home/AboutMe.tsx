@@ -11,7 +11,7 @@ export function AboutMe() {
           src="/images/rafik.webp"
           alt={t.alt}
           width={800}
-          height={1077}
+          height={1078}
           loading="lazy"
           decoding="async"
           className="aspect-[4/5] w-full max-w-[420px] object-cover object-[50%_18%]"
