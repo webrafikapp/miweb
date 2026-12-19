@@ -1,6 +1,7 @@
 import { ButtonA } from '../../components/ui/Button'
 import { LineIcon } from '../../components/icons/line'
 import { SectionRow } from '../../components/ui/Section'
+import { Tilt } from '../../components/ui/Tilt'
 import { mailtoLink } from '../../lib/links'
 
 export type Product = {
@@ -44,19 +45,22 @@ export function ProductShowcase({ id, label, t }: { id: string; label: string; t
           ))}
         </ul>
       </div>
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
+      {/* Real screenshots, floating at a 3D tilt: one large, two smaller leaning the other way. */}
+      <div className="mt-20 grid gap-x-10 gap-y-16 md:grid-cols-2">
         {t.shots.map((s, i) => (
-          <figure key={s.src} className={i === 0 ? 'md:col-span-2' : ''}>
-            <img
-              src={s.src}
-              alt={s.alt}
-              width={s.width}
-              height={s.height}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full rounded-[14px] border border-line bg-[#2b2b2b]"
-            />
-            <figcaption className="mt-3 text-[15px] text-muted">{s.caption}</figcaption>
+          <figure key={s.src} className={i === 0 ? 'md:col-span-2 md:px-[6%]' : ''}>
+            <Tilt rest={i === 0 ? { x: 8, y: -9 } : i === 1 ? { x: 6, y: 12 } : { x: 6, y: -12 }}>
+              <img
+                src={s.src}
+                alt={s.alt}
+                width={s.width}
+                height={s.height}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full bg-[#2b2b2b]"
+              />
+            </Tilt>
+            <figcaption className="mt-6 text-[15px] text-muted">{s.caption}</figcaption>
           </figure>
         ))}
       </div>

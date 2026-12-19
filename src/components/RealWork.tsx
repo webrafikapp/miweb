@@ -1,4 +1,5 @@
 import { BrowserFrame } from './mockups/BrowserFrame'
+import { Tilt } from './ui/Tilt'
 import { H2, SectionRow } from './ui/Section'
 import { fr } from '../content/fr'
 
@@ -9,9 +10,10 @@ export function RealWork() {
     <SectionRow id="realisations" label={t.label} labelledBy="work-title">
       <H2 id="work-title">{t.title}</H2>
       <p className="mt-4 text-[16px] text-muted">{t.text}</p>
-      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
-        {t.items.map((s) => (
+      <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-x-12 md:gap-y-20">
+        {t.items.map((s, i) => (
           <article key={s.url} className="min-w-0">
+            <Tilt rest={{ x: 6, y: i % 2 === 0 ? 9 : -9 }}>
             <BrowserFrame url={s.url} label={`${s.name}, ${s.url}`}>
               <img
                 src={s.image}
@@ -22,7 +24,8 @@ export function RealWork() {
                 className="block h-auto w-full"
               />
             </BrowserFrame>
-            <div className="mt-5 flex flex-wrap items-baseline gap-x-3">
+            </Tilt>
+            <div className="mt-8 flex flex-wrap items-baseline gap-x-3">
               <h3 className="font-wide text-[22px] text-ink">{s.name}</h3>
               {'status' in s && <span className="text-[14px] text-blue">{s.status}</span>}
             </div>

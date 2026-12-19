@@ -16,7 +16,7 @@ export function BrowserFrame({
     <figure
       tabIndex={0}
       aria-label={label}
-      className={`group relative overflow-hidden rounded-lg border border-[#d4d5da] bg-[#eef0f3] shadow-[0_18px_40px_-24px_rgba(11,11,12,.35)] outline-none focus-visible:ring-2 focus-visible:ring-blue ${className}`}
+      className={`group relative overflow-hidden rounded-lg bg-[#eef0f3] outline-none focus-visible:ring-2 focus-visible:ring-ivory ${className}`}
     >
       <div className="flex h-9 items-center gap-1.5 bg-[#e3e6ed] px-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />

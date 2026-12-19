@@ -19,11 +19,11 @@ export function AppExamples() {
         tabIndex={0}
         aria-label={t.title}
         role="region"
-        className="-mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0"
+        className="-mx-5 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pt-6 pb-16 [scrollbar-width:thin] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0"
       >
-        {windows.map((w) => (
+        {windows.map((w, i) => (
           <div key={w.caption} className="w-[86%] shrink-0 snap-center sm:w-[60%] lg:w-auto">
-            <AppWindow title={w.title} caption={w.caption}>
+            <AppWindow title={w.title} caption={w.caption} rest={[{ x: 6, y: 14 }, { x: 8, y: 0 }, { x: 6, y: -14 }][i]}>
               {w.el}
             </AppWindow>
           </div>

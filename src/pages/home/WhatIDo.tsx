@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { fr } from '../../content/fr'
+import { Tilt } from '../../components/ui/Tilt'
 import { Display, Kicker, NightSection, Reveal, graphite, pillGhost } from './night'
 
 type Panel = {
@@ -13,22 +14,15 @@ type Panel = {
 /** One service: a flat graphite card with two real screenshots, then the text. */
 function ServicePanel({ t, to, shots }: { t: Panel; to: string; shots: [string, string] }) {
   return (
-    <div className={`${graphite} group flex h-full min-w-0 flex-col p-6 sm:p-8`}>
-      <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden rounded-lg bg-obsidian">
-        <img
-          src={shots[1]}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute right-[6%] top-[8%] aspect-[16/10] w-[64%] rounded-md object-cover object-top opacity-60 transition-transform duration-700 group-hover:translate-x-[3%]"
-        />
-        <img
-          src={shots[0]}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute bottom-[8%] left-[6%] aspect-[16/10] w-[68%] rounded-md object-cover object-top transition-transform duration-700 group-hover:-translate-y-[3%]"
-        />
+    <div className={`${graphite} flex h-full min-w-0 flex-col p-6 sm:p-8`}>
+      {/* Two real screenshots floating at opposite 3D tilts, the front one overlapping. */}
+      <div aria-hidden="true" className="relative aspect-[16/11]">
+        <Tilt rest={{ x: 8, y: -16 }} className="absolute right-[2%] top-[4%] w-[62%] opacity-80">
+          <img src={shots[1]} alt="" loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover object-top" />
+        </Tilt>
+        <Tilt rest={{ x: 8, y: 14 }} className="absolute bottom-[4%] left-[2%] w-[68%]">
+          <img src={shots[0]} alt="" loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover object-top" />
+        </Tilt>
       </div>
       <Display as="h3" className="mt-8 text-[clamp(1.75rem,2.6vw,2rem)]">
         {t.title}
