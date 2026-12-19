@@ -5,3 +5,6 @@ test-results
 playwright-report
 *.local
 scripts/.shot.tmp.mjs
+
+# Local design prototypes (portada A/B), not part of the site
+prototipos/

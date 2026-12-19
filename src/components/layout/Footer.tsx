@@ -6,13 +6,13 @@ import { NAV_ITEMS } from './Header'
 
 export function Footer() {
   return (
-    <footer className="bg-ink px-5 pb-10 pt-16 text-white sm:px-9">
+    <footer className="border-t border-slate/30 bg-onyx px-5 pb-10 pt-16 text-white sm:px-9">
       <div className="mx-auto grid max-w-[1240px] gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <span className="inline-flex items-center gap-2">
             <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
               <path d="M50 18 A22 22 0 1 0 54 34 L36 34" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-              <circle cx="32" cy="4" r="3.6" fill="#6b80ff" />
+              <circle cx="32" cy="4" r="3.6" fill="#ff5b1f" />
             </svg>
             <span className="font-display text-[21px] font-extrabold">GoWebs</span>
           </span>

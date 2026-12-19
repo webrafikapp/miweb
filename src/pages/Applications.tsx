@@ -1,7 +1,6 @@
 import { ButtonA } from '../components/ui/Button'
 import { FinalCta } from '../components/ui/FinalCta'
 import { LineIcon } from '../components/icons/line'
-import { MiniArt } from '../components/illustrations/MiniArt'
 import { H2, PageHeader, SectionRow, card } from '../components/ui/Section'
 import { fr } from '../content/fr'
 import { useSeo } from '../lib/useSeo'
@@ -22,19 +21,16 @@ export default function Applications() {
       </PageHeader>
       <SectionRow label={a.types.title} labelledBy="types-title">
         <H2 id="types-title">{a.types.heading}</H2>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {a.types.items.map((i) => (
             <li
               key={i.title}
-              className={`${card} p-3.5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#cfd6fb] hover:shadow-[0_18px_40px_-24px_rgba(35,64,232,.35)]`}
+              className={`${card} p-8`}
             >
-              <MiniArt name={i.art} />
-              <div className="px-1.5 pb-1.5 pt-4">
-                <h3 className="flex items-center gap-2 font-display text-[18px] font-extrabold">
-                  <LineIcon name={i.icon} size={18} strokeWidth={2} className="text-blue" />
-                  {i.title}
-                </h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{i.text}</p>
+              <div>
+                <LineIcon name={i.icon} size={22} strokeWidth={1.6} className="text-ash" />
+                <h3 className="mt-8 font-wide text-[21px] leading-[1.2]">{i.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">{i.text}</p>
               </div>
             </li>
           ))}

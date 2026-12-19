@@ -33,6 +33,9 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname])
 
+  // The whole site is dark (DESIGN.md): transparent at the top, frosted onyx once scrolled.
+  const onDark = !open
+
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -69,7 +72,15 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[border-color,background-color] duration-300 ${
-          open ? 'border-b border-line bg-paper' : scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-md' : 'border-b border-transparent bg-paper/90 backdrop-blur-md'
+          open
+            ? 'border-b border-line bg-paper'
+            : onDark
+              ? scrolled
+                ? 'border-b border-transparent bg-onyx/75 backdrop-blur-xl'
+                : 'border-b border-transparent bg-transparent'
+              : scrolled
+                ? 'border-b border-line bg-paper/90 backdrop-blur-md'
+                : 'border-b border-transparent bg-paper/90 backdrop-blur-md'
         }`}
       >
         <a
@@ -80,7 +91,7 @@ export function Header() {
         </a>
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-9 md:h-[76px]">
           <Link to="/" aria-label="GoWebs, accueil">
-            <Logo />
+            <Logo onDark={onDark} />
           </Link>
 
           <nav aria-label={fr.nav.label} className="hidden md:block">
@@ -92,9 +103,13 @@ export function Header() {
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       `text-[15px] transition-colors ${
-                        isActive
-                          ? 'text-ink underline decoration-blue decoration-2 underline-offset-[8px]'
-                          : 'text-muted hover:text-ink'
+                        onDark
+                          ? isActive
+                            ? 'text-ivory underline decoration-ivory decoration-1 underline-offset-[8px]'
+                            : 'text-ash hover:text-ivory'
+                          : isActive
+                            ? 'text-ink underline decoration-blue decoration-2 underline-offset-[8px]'
+                            : 'text-muted hover:text-ink'
                       }`
                     }
                   >
@@ -110,7 +125,9 @@ export function Header() {
               href={waLink(GREETING)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#26272b] sm:inline-flex"
+              className={`hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-colors sm:inline-flex ${
+                onDark ? 'bg-orange hover:bg-orange-light' : 'bg-ink hover:bg-[#26272b]'
+              }`}
             >
               <WaDot />
               {fr.nav.whatsapp}
@@ -122,7 +139,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="menu-mobile"
               onClick={() => setOpen((o) => !o)}
-              className="-mr-2 inline-flex h-12 w-12 items-center justify-center text-ink md:hidden"
+              className={`-mr-2 inline-flex h-12 w-12 items-center justify-center md:hidden ${onDark ? 'text-white' : 'text-ink'}`}
             >
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
@@ -152,14 +169,14 @@ export function Header() {
                         end={item.to === '/'}
                         className={({ isActive }) =>
                           `flex min-h-16 items-center justify-between py-4 font-display text-[30px] font-extrabold leading-none ${
-                            isActive ? 'text-blue' : 'text-ink'
+                            isActive ? 'text-ivory' : 'text-ash'
                           }`
                         }
                       >
                         {({ isActive }) => (
                           <>
                             {item.label}
-                            {isActive && <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-blue" />}
+                            {isActive && <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-orange" />}
                           </>
                         )}
                       </NavLink>

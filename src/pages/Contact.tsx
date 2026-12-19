@@ -16,7 +16,7 @@ export default function Contact() {
         <div>
           <SplitTitle
             text={c.title}
-            className="font-display text-[clamp(2.2rem,5.6vw,4.2rem)] font-extrabold leading-[0.98]"
+            className="font-wide text-[clamp(2.2rem,5.6vw,4.2rem)] leading-[0.98]"
           />
           <p className="fade-late mt-7 max-w-md text-[18px] leading-relaxed text-muted">{c.text}</p>
 
@@ -32,7 +32,7 @@ export default function Contact() {
                   href={waLink(GREETING)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-3 font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold hover:text-blue"
+                  className="inline-flex min-h-11 items-center gap-3 font-wide text-[clamp(1.5rem,3vw,2rem)] hover:text-blue"
                 >
                   {SITE.whatsappDisplay}
                 </a>
@@ -40,7 +40,7 @@ export default function Contact() {
               </div>
             </div>
             <div className={`${card} flex items-center gap-4 p-5`}>
-              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-[#eef1fe] text-blue">
+              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-obsidian text-blue">
                 <MailIcon />
               </span>
               <div className="min-w-0">
@@ -53,7 +53,7 @@ export default function Contact() {
               </div>
             </div>
             <div className={`${card} flex items-center gap-4 p-5`}>
-              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-[#eef1fe] text-blue">
+              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-obsidian text-blue">
                 <PinIcon />
               </span>
               <div className="min-w-0">
@@ -64,8 +64,8 @@ export default function Contact() {
           </dl>
         </div>
 
-        <div className={`${card} self-start p-6 shadow-[0_24px_48px_-28px_rgba(11,11,12,.25)] sm:p-8`}>
-          <h2 className="mb-6 font-display text-[24px] font-extrabold">{c.form.title}</h2>
+        <div className={`${card} self-start p-6 sm:p-8`}>
+          <h2 className="mb-6 font-wide text-[24px]">{c.form.title}</h2>
           <ContactForm />
         </div>
       </div>

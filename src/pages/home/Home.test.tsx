@@ -13,14 +13,32 @@ function renderHome() {
 
 test('hero title and the two main calls to action', () => {
   renderHome()
-  expect(screen.getByRole('heading', { level: 1, name: 'Je crée des sites web et des applications pour les entreprises, les associations et les particuliers.' })).toBeInTheDocument()
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'Sites web et applications sur mesure pour les entreprises, les associations et les particuliers.' }),
+  ).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Créer mon site web' })).toHaveAttribute('href', '/webmaster')
   expect(screen.getByRole('link', { name: 'Créer mon application' })).toHaveAttribute('href', '/applications')
 })
 
-test('shows the founder photo', () => {
+test('hero has no project row (the projects are shown once, in the services below)', () => {
   renderHome()
-  expect(screen.getByAltText('Rafik, fondateur de GoWebs')).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'Projets réalisés' })).toBeNull()
+})
+
+test('the team section is the last section of the page, with the founder photo', () => {
+  renderHome()
+  const team = screen.getByRole('heading', { level: 2, name: 'L’équipe GoWebs, à Al Hoceima.' }).closest('section')!
+  expect(within(team).getByAltText('Rafik, fondateur de GoWebs')).toBeInTheDocument()
+  const sections = document.querySelectorAll('main section')
+  expect(sections.length).toBeGreaterThan(5)
+  expect(sections[sections.length - 1]).toBe(team)
+})
+
+test('home speaks as a team, not in the first person', () => {
+  renderHome()
+  const text = document.querySelector('main')?.textContent ?? ''
+  expect(text).not.toMatch(/\b(Je|je) (crée|réponds|commence|construis|fais)\b/)
+  expect(text).not.toContain('travailler avec moi')
 })
 
 test('process is a 3-step ordered list', () => {
@@ -33,22 +51,22 @@ test('process is a 3-step ordered list', () => {
 test('no forbidden claims on the page', () => {
   renderHome()
   const text = document.body.textContent ?? ''
-  for (const bad of ['Rafik Web Design', '50 projets', 'équipe', 'chef de projet']) {
+  for (const bad of ['Rafik Web Design', '50 projets', 'chef de projet']) {
     expect(text).not.toContain(bad)
   }
 })
 
-test('shows the owner’s motto', () => {
+test('shows the motto, signed by the team', () => {
   renderHome()
-  expect(screen.getByText("L'image de votre entreprise, c'est ce qui compte.")).toBeInTheDocument()
+  expect(screen.getByLabelText("L'image de votre entreprise, c'est ce qui compte.")).toBeInTheDocument()
+  expect(screen.getByText('L’équipe GoWebs')).toBeInTheDocument()
 })
 
-test('home shows a short list of my real projects, linking to the full section on webmaster', async () => {
+test('the four promises are real facts, shown as big numbers', () => {
   renderHome()
-  expect(await screen.findByRole('heading', { name: 'Sites que j’ai réalisés' })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: /RocStones/ })).toHaveAttribute('href', 'https://rocstones.ma')
-  expect(screen.getByRole('link', { name: /BNT Luxury Cars/ })).toHaveAttribute('href', 'https://www.bnt.ma')
-  expect(screen.getByText('AM Atelier')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Voir les réalisations' })).toHaveAttribute('href', '/webmaster#realisations')
-  expect(screen.queryAllByRole('img', { name: /Capture du site/ })).toHaveLength(0)
+  const why = screen.getByRole('heading', { level: 2, name: 'Pourquoi travailler avec nous' }).closest('section')!
+  expect(within(why).getAllByRole('listitem')).toHaveLength(4)
+  for (const fact of ['dès 3.000 MAD', '< 24 h', '30 jours', '100 %']) {
+    expect(within(why).getByText(fact)).toBeInTheDocument()
+  }
 })

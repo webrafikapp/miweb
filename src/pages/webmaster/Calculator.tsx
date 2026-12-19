@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { LineIcon, type LineIconName } from '../../components/icons/line'
-import { MiniArt, type ArtName } from '../../components/illustrations/MiniArt'
 import { AnimatedNumber } from '../../components/ui/AnimatedNumber'
 import { WhatsAppButton } from '../../components/ui/Button'
 import { H2, SectionRow, card } from '../../components/ui/Section'
@@ -19,7 +18,6 @@ import {
 
 type SingleKey = 'type' | 'pages' | 'design' | 'seo'
 
-const ART: Record<string, ArtName> = { vitrine: 'vitrine', ecommerce: 'ecommerce', portfolio: 'portfolio', blog: 'blog' }
 const ICON: Record<string, LineIconName> = {
   template: 'layers',
   surMesure: 'palette',
@@ -39,19 +37,18 @@ function deltaLabel(d: number) {
 const focusRing =
   'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue'
 
-/** Site type: a card with a drawing of that kind of site and its full price. */
+/** Site type: a flat card with the name and the full price. */
 function TypeCard({ option, checked, onChange }: { option: Option<string>; checked: boolean; onChange: () => void }) {
   return (
     <label className="relative block cursor-pointer">
       <input type="radio" name="type" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
-        className={`block h-full rounded-[16px] bg-white p-2.5 transition-[border-color,box-shadow] duration-200 ${focusRing} ${
-          checked ? 'border-2 border-blue shadow-[0_12px_30px_-18px_rgba(35,64,232,.6)]' : 'border border-line hover:border-[#cfd6fb]'
+        className={`flex h-full min-h-[112px] flex-col justify-between rounded-xl p-4 transition-colors duration-200 ${focusRing} ${
+          checked ? 'bg-ivory text-onyx' : 'border border-line bg-obsidian hover:border-slate'
         }`}
       >
-        <MiniArt name={ART[option.id]} compact active={checked} />
-        <span className="mx-1 mt-2.5 block font-display text-[15px] font-extrabold">{option.label}</span>
-        <span className={`mx-1 mb-1 block text-[14px] font-semibold ${checked ? 'text-blue' : 'text-muted'}`}>
+        <span className="block whitespace-nowrap font-wide text-[clamp(14px,1.25vw,17px)]">{option.label}</span>
+        <span className={`mt-3 block text-[15px] ${checked ? 'text-onyx' : 'text-muted'}`}>
           {formatMAD(BASE_PRICE + option.delta)}
         </span>
       </span>
@@ -78,16 +75,16 @@ function OptionCard({
       <input type={type} name={name} checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={`block h-full rounded-[16px] p-4 transition-[border-color,background-color] duration-200 ${focusRing} ${
-          checked ? 'border-2 border-blue bg-[#f5f7ff]' : 'border border-line bg-white hover:border-[#cfd6fb]'
+          checked ? 'border border-ivory bg-obsidian' : 'border border-line bg-graphite hover:border-slate'
         }`}
       >
         <span className="flex items-start justify-between gap-3">
           <span
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-[12px] ${checked ? 'bg-blue text-white' : 'bg-[#eef1fe] text-blue'}`}
+            className={`grid h-10 w-10 shrink-0 place-items-center rounded-[12px] ${checked ? 'bg-ivory text-onyx' : 'bg-obsidian text-blue'}`}
           >
             <LineIcon name={ICON[option.id]} size={20} />
           </span>
-          <span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${option.delta ? 'bg-white text-ink ring-1 ring-line' : 'text-muted'}`}>
+          <span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${option.delta ? 'bg-obsidian text-ink' : 'text-muted'}`}>
             {deltaLabel(option.delta)}
           </span>
         </span>
@@ -95,7 +92,7 @@ function OptionCard({
           {type === 'checkbox' && (
             <span
               aria-hidden="true"
-              className={`mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] ${checked ? 'bg-blue text-white' : 'border-2 border-[#c4c6cc]'}`}
+              className={`mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] ${checked ? 'bg-ivory text-onyx' : 'border-2 border-slate'}`}
             >
               {checked && <LineIcon name="check" size={12} strokeWidth={3} />}
             </span>
@@ -151,7 +148,7 @@ export function Calculator() {
           </Group>
 
           <Group legend={t.groups.pages}>
-            <div className="grid grid-cols-2 gap-1 rounded-[18px] bg-[#f1f2f5] p-1 sm:inline-grid sm:grid-cols-4 sm:rounded-full">
+            <div className="grid grid-cols-2 gap-1 rounded-[18px] bg-obsidian p-1 sm:inline-grid sm:grid-cols-4 sm:rounded-full">
               {OPTIONS.pages.map((o) => (
                 <label key={o.id} className="relative cursor-pointer">
                   <input
@@ -163,11 +160,11 @@ export function Calculator() {
                   />
                   <span
                     className={`flex min-h-11 flex-col items-center justify-center rounded-full px-4 py-1.5 text-center text-[15px] leading-tight transition-colors ${focusRing} ${
-                      sel.pages === o.id ? 'bg-white font-semibold text-ink shadow-[0_1px_3px_rgba(11,11,12,.14)]' : 'text-muted hover:text-ink'
+                      sel.pages === o.id ? 'bg-ivory text-onyx' : 'text-muted hover:text-ink'
                     }`}
                   >
                     {o.label}
-                    {o.delta > 0 && <span className="text-[12px] font-normal text-muted">{deltaLabel(o.delta)}</span>}
+                    {o.delta > 0 && <span className={`text-[12px] font-normal ${sel.pages === o.id ? 'text-onyx/70' : 'text-slate'}`}>{deltaLabel(o.delta)}</span>}
                   </span>
                 </label>
               ))}
@@ -208,24 +205,25 @@ export function Calculator() {
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className={`${card} p-6 shadow-[0_24px_48px_-28px_rgba(11,11,12,.3)] sm:p-7`}>
+          <div className={`${card} p-6 sm:p-7`}>
             <div className="@container">
             <p className="text-[14px] text-muted">{t.estimateLabel}</p>
-            <p className="mt-1 font-display text-[clamp(1.9rem,15cqi,3.6rem)] font-extrabold leading-tight whitespace-nowrap text-blue">
+            <p className="mt-1 font-wide text-[clamp(1.9rem,15cqi,3.6rem)] leading-tight whitespace-nowrap text-blue">
               <AnimatedNumber value={total} format={format} testId="devis-amount" />
             </p>
             </div>
             <ul aria-label={t.summaryLabel} className="mt-5 grid gap-2 border-t border-line pt-5 text-[15px]">
               {summary.map((s) => (
                 <li key={s} className="flex items-center gap-2.5">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#eef1fe] text-blue">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-obsidian text-blue">
                     <LineIcon name="check" size={12} strokeWidth={3} />
                   </span>
                   {s}
                 </li>
               ))}
             </ul>
-            <WhatsAppButton className="mt-6 w-full" label={t.cta} message={buildDevisMessage(sel)} />
+            {/* The one primary action of this page: orange. */}
+            <WhatsAppButton className="mt-6 w-full" variant="light" label={t.cta} message={buildDevisMessage(sel)} />
             <p className="mt-3 text-center text-[13px] text-muted">{t.note}</p>
           </div>
           <ul className="mt-5 grid gap-3 px-1 text-[14px] leading-relaxed text-muted">

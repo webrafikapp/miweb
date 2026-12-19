@@ -10,7 +10,7 @@ export function Accordion({ items }: { items: { q: string; a: ReactNode }[] }) {
       {items.map((item, i) => {
         const isOpen = open === i
         return (
-          <div key={item.q} className={`rounded-[16px] border bg-white px-5 transition-colors sm:px-6 ${isOpen ? 'border-[#cfd6fb]' : 'border-line'}`}>
+          <div key={item.q} className={`rounded-[16px] border bg-graphite px-5 transition-colors sm:px-6 ${isOpen ? 'border-slate' : 'border-line'}`}>
             <h3>
               <button
                 type="button"
@@ -21,7 +21,7 @@ export function Accordion({ items }: { items: { q: string; a: ReactNode }[] }) {
                 className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold text-ink transition-colors hover:text-blue"
               >
                 {item.q}
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${isOpen ? 'bg-blue text-white' : 'bg-[#eef1fe] text-blue'}`}>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${isOpen ? 'bg-ivory text-onyx' : 'bg-obsidian text-blue'}`}>
                   <PlusIcon className={`h-4 w-4 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
                 </span>
               </button>

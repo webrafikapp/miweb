@@ -6,7 +6,7 @@ import { validateContact, type ContactErrors, type ContactInput, type ProjectTyp
 import { mailtoLink, waLink } from '../../lib/links'
 
 const field =
-  'mt-2 w-full rounded-[12px] border bg-white px-4 py-3 text-[16px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_0_0_3px_rgba(35,64,232,.15)] focus:outline-none'
+  'mt-2 w-full rounded-[12px] border bg-graphite px-4 py-3 text-[16px] text-ink placeholder:text-slate focus:border-blue focus:outline-none'
 
 export function ContactForm() {
   const t = fr.contact.form
@@ -117,7 +117,7 @@ export function ContactForm() {
         {err('message')}
       </div>
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
-        <button type="submit" className={buttonClasses('whatsapp')}>
+        <button type="submit" className={buttonClasses('primary')}>
           <WaDot />
           {t.sendWhatsapp}
         </button>

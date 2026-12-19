@@ -10,7 +10,7 @@ test('webmaster page shows examples marked as fictional and no urgent option', a
     </MemoryRouter>,
   )
   expect(await screen.findByRole('heading', { name: 'Exemples de réalisations possibles' })).toBeInTheDocument()
-  expect(screen.getByText('Projets fictifs, créés pour illustrer ce que je peux réaliser.')).toBeInTheDocument()
+  expect(screen.getByText('Projets fictifs, créés pour illustrer ce que nous pouvons réaliser.')).toBeInTheDocument()
   for (const url of ['dar-nour.ma', 'atlas-boutique.ma', 'riad-tamsamane.ma']) {
     expect(screen.getByText(url)).toBeInTheDocument()
   }
@@ -42,7 +42,7 @@ test('webmaster page shows my real projects with links, before the fictional exa
       <App />
     </MemoryRouter>,
   )
-  const real = await screen.findByRole('heading', { name: 'Sites que j’ai réalisés' })
+  const real = await screen.findByRole('heading', { name: 'Projets réalisés' })
   const fictional = screen.getByRole('heading', { name: 'Exemples de réalisations possibles' })
   expect(real.compareDocumentPosition(fictional) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(screen.getByRole('link', { name: /RocStones/ })).toHaveAttribute('href', 'https://rocstones.ma')

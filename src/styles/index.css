@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/anton/latin-400.css";
 
 /* Fallbacks sized like the real fonts, so nothing jumps when they load. */
 @font-face {
@@ -15,24 +16,35 @@
 }
 
 @theme {
-  --color-paper: #ffffff;
-  --color-ink: #0b0b0c;
-  --color-muted: #55575e;
-  --color-line: #e6e6e8;
-  --color-soft: #f4f5f9;
-  --color-blue: #2340e8;
-  --color-blue-dark: #1a31b8;
-  --color-error: #b42318;
+  --color-paper: #171721;
+  --color-ink: #ededf3;
+  --color-muted: #c3c3cc;
+  --color-line: #2e2e3c;
+  --color-soft: #1e1e2a;
+  --color-blue: #ededf3;
+  --color-blue-dark: #ffffff;
+  --color-error: #ff8a80;
   --color-whatsapp: #25d366;
+  --color-night: #050b1a;
+  /* Dark system (from DESIGN.md): one canvas, one card step, ivory text. */
+  --color-onyx: #171721;
+  --color-graphite: #1e1e2a;
+  --color-obsidian: #272735;
+  --color-slate: #70707d;
+  --color-ivory: #ededf3;
+  --color-ash: #c3c3cc;
+  --color-orange: #ff5b1f;
+  --color-orange-light: #ff7440;
 
   --font-display: "Archivo Variable", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-poster: "Anton", "Arial Narrow", sans-serif;
   --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     background: var(--color-paper);
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -45,6 +57,13 @@
   }
   h1, h2, h3 {
     text-wrap: balance;
+  }
+  /* Wide, medium-weight display type: architectural, never bold. */
+  .font-wide {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    font-weight: 480;
+    letter-spacing: 0.01em;
   }
   .font-display {
     font-variation-settings: "wdth" 108;
@@ -62,7 +81,7 @@
     outline-color: #ffffff;
   }
   ::selection {
-    background: rgb(35 64 232 / 0.18);
+    background: rgb(237 237 243 / 0.22);
   }
 }
 
@@ -104,4 +123,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .split-ch, .fade-late { opacity: 1; filter: none; transform: none; animation: none; }
+}
+
+/* Home hero: the word rises from behind the Earth on load */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(38%); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise {
+  animation: hero-rise 1.6s 0.15s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-fade {
+  opacity: 0;
+  animation: fade-late 0.9s 1.2s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-fade { opacity: 1; transform: none; animation: none; }
 }

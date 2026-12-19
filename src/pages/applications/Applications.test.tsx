@@ -19,7 +19,7 @@ test('three example app windows, marked as fictional', async () => {
   for (const name of ['R-GYM, salle de sport', 'Pharmacie', 'Point de vente & stock']) {
     expect(screen.getByRole('figure', { name })).toBeInTheDocument()
   }
-  expect(screen.getByText('Interfaces fictives, créées pour illustrer ce que je peux réaliser.')).toBeInTheDocument()
+  expect(screen.getByText('Interfaces fictives, créées pour illustrer ce que nous pouvons réaliser.')).toBeInTheDocument()
 })
 
 test('R-GYM demo is requested by email', async () => {

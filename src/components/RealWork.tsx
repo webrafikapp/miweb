@@ -23,7 +23,7 @@ export function RealWork() {
               />
             </BrowserFrame>
             <div className="mt-5 flex flex-wrap items-baseline gap-x-3">
-              <h3 className="font-display text-[22px] font-extrabold text-ink">{s.name}</h3>
+              <h3 className="font-wide text-[22px] text-ink">{s.name}</h3>
               {'status' in s && <span className="text-[14px] text-blue">{s.status}</span>}
             </div>
             <p className="mt-2 max-w-[52ch] text-[16px] text-muted">{s.text}</p>

@@ -5,15 +5,15 @@ import { waLink } from '../../lib/links'
 type Variant = 'primary' | 'link' | 'whatsapp' | 'light'
 
 const styles: Record<Variant, string> = {
-  primary:
-    'min-h-11 rounded-full bg-blue px-5 py-3 text-white transition-colors duration-200 hover:bg-blue-dark',
-  link: 'min-h-11 py-3 text-ink underline decoration-2 underline-offset-[7px] decoration-ink transition-colors hover:decoration-blue',
-  whatsapp:
-    'min-h-11 rounded-full bg-ink px-5 py-3 text-white transition-colors duration-200 hover:bg-[#26272b]',
-  light: 'min-h-11 rounded-full bg-white px-5 py-3 text-ink transition-colors duration-200 hover:bg-[#eef1fe]',
+  // The one primary action of a page: the only orange element (DESIGN.md: accent is CTA-only).
+  primary: 'min-h-12 rounded-full bg-orange px-6 py-3 text-white transition-colors duration-200 hover:bg-orange-light',
+  link: 'min-h-11 py-3 text-ivory underline decoration-1 underline-offset-[7px] decoration-slate transition-colors hover:decoration-ivory',
+  // Secondary actions: ivory outline pill.
+  whatsapp: 'min-h-12 rounded-full border border-ivory px-6 py-3 text-ivory transition-colors duration-200 hover:bg-obsidian',
+  light: 'min-h-12 rounded-full bg-orange px-6 py-3 text-white transition-colors duration-200 hover:bg-orange-light',
 }
 
-const base = 'inline-flex items-center justify-center gap-2.5 text-[15px] font-semibold'
+const base = 'inline-flex items-center justify-center gap-2.5 text-[16px] font-normal'
 
 export const buttonClasses = (variant: Variant = 'primary') => `${base} ${styles[variant]}`
 

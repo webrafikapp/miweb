@@ -13,7 +13,7 @@ export function Info() {
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {w.included.items.map((i) => (
             <li key={i} className={`${card} flex items-start gap-3 p-5 text-[16px] leading-snug`}>
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-blue text-white">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ivory text-onyx">
                 <LineIcon name="check" size={15} strokeWidth={3} />
               </span>
               {i}
@@ -29,19 +29,19 @@ export function Info() {
           {/* one bar, split in the real proportions of the three payments */}
           <div aria-hidden="true" className="flex h-3 gap-1.5 overflow-hidden rounded-full">
             {w.payment.steps.map((s, i) => (
-              <span key={s.title} className="rounded-full" style={{ flex: parseInt(s.pct), background: ['#2340e8', '#5a70f0', '#9aa8f6'][i] }} />
+              <span key={s.title} className="rounded-full" style={{ flex: parseInt(s.pct), background: ['#ededf3', '#a4a4b3', '#5c5c6c'][i] }} />
             ))}
           </div>
           <ol className="mt-8 grid gap-8 sm:grid-cols-3">
             {w.payment.steps.map((s) => (
               <li key={s.title}>
-                <p className="font-display text-[48px] font-extrabold leading-none text-blue">{s.pct}</p>
+                <p className="font-wide text-[48px] leading-none text-blue">{s.pct}</p>
                 <p className="mt-3 font-semibold">{s.title}</p>
                 <p className="mt-1 text-[15px] leading-relaxed text-muted">{s.text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#eef1fe] px-4 py-2 text-[15px] font-medium text-[#1a31b8]">
+          <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-obsidian px-4 py-2 text-[15px] font-medium text-ivory">
             <LineIcon name="tag" size={16} />
             {w.payment.discount}
           </p>
@@ -53,26 +53,26 @@ export function Info() {
         <dl className="mt-10 grid gap-4 sm:grid-cols-3">
           {w.delays.items.map((d, i) => (
             <div key={d.label} className={`${card} p-6`}>
-              <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-[#eef1fe] text-blue">
+              <span className="grid h-11 w-11 place-items-center rounded-[13px] bg-obsidian text-blue">
                 <LineIcon name={DELAY_ICONS[i]} size={21} />
               </span>
               <dt className="mt-5 text-[15px] text-muted">{d.label}</dt>
-              <dd className="mt-1 font-display text-[22px] font-extrabold leading-tight">{d.value}</dd>
+              <dd className="mt-1 font-wide text-[22px] leading-tight">{d.value}</dd>
             </div>
           ))}
         </dl>
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className={`${card} flex gap-4 p-6`}>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-blue text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-ivory text-onyx">
               <LineIcon name="lifebuoy" size={21} />
             </span>
             <div>
-              <h3 className="font-display text-[19px] font-extrabold">{w.after.title}</h3>
+              <h3 className="font-wide text-[19px]">{w.after.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">{w.after.text}</p>
             </div>
           </div>
           <div className={`${card} p-6`}>
-            <h3 className="flex items-center gap-2 font-display text-[19px] font-extrabold">
+            <h3 className="flex items-center gap-2 font-wide text-[19px]">
               <LineIcon name="code" size={19} className="text-blue" />
               {w.tech.title}
             </h3>

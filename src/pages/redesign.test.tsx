@@ -32,9 +32,9 @@ test('practical info on webmaster is grouped under clear headings', async () => 
   }
 })
 
-test('home explains why work with me under a heading', async () => {
+test('home explains why work with us under a heading', async () => {
   at('/')
-  expect(await screen.findByRole('heading', { level: 2, name: 'Pourquoi travailler avec moi' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 2, name: 'Pourquoi travailler avec nous' })).toBeInTheDocument()
 })
 
 test('calculator summary lists what is selected', () => {

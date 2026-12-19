@@ -26,8 +26,8 @@ const FORMAT_ICON: Record<AppFormat, LineIconName> = { ordinateur: 'monitor', we
 
 /** Selectable tile: icon + label, blue border and tinted background when chosen. */
 const tile =
-  'flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line bg-white px-4 py-3 text-[15px] font-medium text-ink transition-colors hover:border-[#cfd6fb] peer-checked:border-2 peer-checked:border-blue peer-checked:bg-[#f5f7ff] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue'
-const tileIcon = 'grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#eef1fe] text-blue'
+  'flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] border border-line bg-graphite px-4 py-3 text-[15px] font-medium text-ink transition-colors hover:border-slate peer-checked:border-2 peer-checked:border-blue peer-checked:bg-obsidian peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue'
+const tileIcon = 'grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-obsidian text-blue'
 
 export function AppDevis() {
   const t = fr.applications.devis
@@ -110,7 +110,7 @@ export function AppDevis() {
             value={activity}
             onChange={(e) => setActivity(e.target.value)}
             placeholder={t.activityPlaceholder}
-            className="w-full rounded-[14px] border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-[#6b6e76] focus:border-blue focus:shadow-[0_0_0_3px_rgba(35,64,232,.15)] focus:outline-none"
+            className="w-full rounded-[14px] border border-line bg-graphite px-4 py-3 text-[16px] text-ink placeholder:text-slate focus:border-blue focus:outline-none"
           />
         </div>
 
@@ -124,7 +124,7 @@ export function AppDevis() {
             setShowError(true)
           }
         }}
-        className={`${buttonClasses('whatsapp')} justify-self-start ${type ? '' : 'opacity-50'}`}
+        className={`${buttonClasses('primary')} justify-self-start ${type ? '' : 'opacity-50'}`}
       >
         <WaDot />
         {t.cta}

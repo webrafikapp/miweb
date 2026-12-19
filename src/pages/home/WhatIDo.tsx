@@ -1,47 +1,45 @@
 import { Link } from 'react-router'
-import { LineIcon } from '../../components/icons/line'
-import { MiniArt, type ArtName } from '../../components/illustrations/MiniArt'
-import { SectionRow, card } from '../../components/ui/Section'
 import { fr } from '../../content/fr'
+import { Display, Kicker, NightSection, Reveal, graphite, pillGhost } from './night'
 
-function Column({
-  title,
-  text,
-  items,
-  to,
-  cta,
-  arts,
-}: {
+type Panel = {
   title: string
   text: string
   items: readonly string[]
-  to: string
   cta: string
-  arts: [ArtName, ArtName]
-}) {
+  price: string
+}
+
+/** One service: a flat graphite card with two real screenshots, then the text. */
+function ServicePanel({ t, to, shots }: { t: Panel; to: string; shots: [string, string] }) {
   return (
-    <div className={`${card} flex min-w-0 flex-col p-4 sm:p-5`}>
-      <div className="grid grid-cols-2 gap-3">
-        <MiniArt name={arts[0]} />
-        <MiniArt name={arts[1]} />
+    <div className={`${graphite} group flex h-full min-w-0 flex-col p-6 sm:p-8`}>
+      <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden rounded-lg bg-obsidian">
+        <img
+          src={shots[1]}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute right-[6%] top-[8%] aspect-[16/10] w-[64%] rounded-md object-cover object-top opacity-60 transition-transform duration-700 group-hover:translate-x-[3%]"
+        />
+        <img
+          src={shots[0]}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute bottom-[8%] left-[6%] aspect-[16/10] w-[68%] rounded-md object-cover object-top transition-transform duration-700 group-hover:-translate-y-[3%]"
+        />
       </div>
-      <div className="flex flex-1 flex-col px-1 pt-6 sm:px-2">
-        <h2 className="font-display text-[clamp(1.6rem,3vw,2.1rem)] font-extrabold leading-tight">{title}</h2>
-        <p className="mt-3 max-w-[30rem] text-[16px] leading-relaxed text-muted">{text}</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {items.map((i) => (
-            <li key={i} className="inline-flex items-center gap-1.5 rounded-full bg-[#eef1fe] px-3 py-1.5 text-[14px] font-medium text-[#1a31b8]">
-              <LineIcon name="check" size={13} strokeWidth={2.6} />
-              {i}
-            </li>
-          ))}
-        </ul>
-        <Link
-          to={to}
-          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-6 font-semibold text-blue hover:text-blue-dark"
-        >
-          {cta}
-          <span aria-hidden="true">›</span>
+      <Display as="h3" className="mt-8 text-[clamp(1.75rem,2.6vw,2rem)]">
+        {t.title}
+      </Display>
+      <p className="mt-3 max-w-[30rem] text-[16px] leading-relaxed text-ash">{t.text}</p>
+      <p className="mt-3 text-[14px] text-slate">{t.items.join('  ·  ')}</p>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+        <span className="text-[16px] text-ivory">{t.price}</span>
+        <Link to={to} className={pillGhost}>
+          {t.cta}
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </div>
@@ -51,11 +49,21 @@ function Column({
 export function WhatIDo() {
   const t = fr.home.whatIDo
   return (
-    <SectionRow label={t.label} tone="soft">
-      <div className="mt-2 grid gap-5 md:grid-cols-2">
-        <Column {...t.web} to="/webmaster" arts={['vitrine', 'ecommerce']} />
-        <Column {...t.apps} to="/applications" arts={['pharmacie', 'gym']} />
+    <NightSection labelledBy="what-title">
+      <Reveal>
+        <Kicker>{t.label}</Kicker>
+        <Display id="what-title" className="mt-5 max-w-[18ch] text-[clamp(2.25rem,4.6vw,4.05rem)]">
+          {t.title} {t.accent}
+        </Display>
+      </Reveal>
+      <div className="mt-14 grid gap-3 md:mt-16 md:grid-cols-2">
+        <Reveal className="h-full">
+          <ServicePanel t={t.web} to="/webmaster" shots={['/images/work/rocstones.webp', '/images/work/bnt.webp']} />
+        </Reveal>
+        <Reveal delay={0.1} className="h-full">
+          <ServicePanel t={t.apps} to="/applications" shots={['/images/rgym/tableau-de-bord.webp', '/images/yokka/commande.webp']} />
+        </Reveal>
       </div>
-    </SectionRow>
+    </NightSection>
   )
 }
